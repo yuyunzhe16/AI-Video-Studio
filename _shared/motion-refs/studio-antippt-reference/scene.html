@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Anti-PPT Motion Demo · 第一笔隐藏账：串行延迟</title>
+<style>
+  @font-face {
+    font-family: "StudioSans";
+    src: url("/fonts/NotoSansSC-VF.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "StudioLatin";
+    src: url("/fonts/Inter-VF.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "StudioMono";
+    src: url("/fonts/JetBrainsMono-600.ttf") format("truetype");
+    font-weight: 600;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "StudioMono";
+    src: url("/fonts/JetBrainsMono-400.ttf") format("truetype");
+    font-weight: 400;
+    font-display: block;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #F4F2EC;
+    font-family: "StudioLatin", "StudioSans", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #viewport {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  }
+
+  /* BEAT 1: WARM SWISS EDITORIAL DAYLIGHT */
+  #beat1 {
+    position: absolute; inset: 0;
+    background: radial-gradient(1200px 760px at 50% 38%, #FFFFFF 0%, #F4F2EC 58%, #E9E5DC 100%);
+    z-index: 30;
+  }
+  #beat1 .studio-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(20, 24, 34, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 24, 34, 0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+  #b1-kicker {
+    position: absolute; left: 140px; top: 248px;
+    font-family: "StudioMono", "StudioSans", sans-serif;
+    font-size: 32px; font-weight: 600; letter-spacing: 3px;
+    color: #5A6270; text-transform: uppercase;
+  }
+  #b1-rule {
+    position: absolute; left: 140px; top: 306px; height: 3px; width: 1640px;
+    background: linear-gradient(90deg, #12151C 0%, rgba(18,21,28,0.12) 100%);
+    transform-origin: left center;
+  }
+  .mask-line {
+    position: absolute; left: 140px; overflow: hidden; height: 150px;
+  }
+  #b1-line1-wrap { top: 355px; }
+  #b1-line2-wrap { top: 520px; height: 180px; }
+  #b1-line1 {
+    font-size: 102px; font-weight: 800; letter-spacing: -2px; line-height: 1.25;
+    color: #14171F;
+  }
+  #b1-line2 {
+    font-size: 112px; font-weight: 900; letter-spacing: -2px; line-height: 1.3;
+    color: #14171F; display: flex; align-items: baseline; gap: 28px;
+  }
+  .ink-pill {
+    position: relative; display: inline-block; padding: 0 22px 6px;
+    border-radius: 16px;
+  }
+  .ink-pill .bg {
+    position: absolute; inset: 8px 0 6px; border-radius: 16px;
+    transform-origin: left center; z-index: -1;
+  }
+  #pill-slow .bg { background: linear-gradient(135deg, #FF5A3C 0%, #E03A24 100%); box-shadow: 0 18px 42px rgba(224,58,36,0.28); }
+  #pill-env  .bg { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); box-shadow: 0 18px 42px rgba(37,99,235,0.26); }
+
+  /* DARK ARCHITECTURAL STAGE (BEATS 2, 3, 4) */
+  #stage-dark {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1100px 680px at 50% 0%, rgba(44, 62, 92, 0.34) 0%, transparent 65%),
+      radial-gradient(900px 600px at 80% 35%, rgba(255, 88, 56, 0.10) 0%, transparent 60%),
+      radial-gradient(850px 550px at 18% 45%, rgba(16, 214, 176, 0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0A0C11 0%, #0D1017 55%, #080A0E 100%);
+    z-index: 10;
+  }
+
+  /* Chapter and clock */
+  #top-bar {
+    position: absolute; left: 96px; right: 96px; top: 38px; height: 34px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 60;
+  }
+  #top-bar .chapter-label {
+    font-family: "StudioMono", "StudioSans", sans-serif;
+    font-size: 26px; font-weight: 600; letter-spacing: 2px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  #top-bar .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #FF5A3C; box-shadow: 0 0 16px rgba(255, 90, 60, 0.9);
+  }
+  #top-bar .clock-tag {
+    font-family: "StudioMono", monospace;
+    font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+  }
+
+  /* Flash impact overlay (Beat 2 single camera hit) */
+  #impact-flash {
+    position: absolute; inset: 0; pointer-events: none; z-index: 55;
+    background: radial-gradient(circle at 50% 48%, rgba(255, 118, 78, 0.32), rgba(255, 90, 60, 0) 68%);
+    opacity: 0;
+  }
+
+  /* BEAT 2: CRASH-ZOOM "01 延迟" */
+  #beat2 {
+    position: absolute; inset: 0; z-index: 25;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  #b2-ghost {
+    position: absolute; left: 130px; top: 120px;
+    font-family: "StudioLatin", sans-serif;
+    font-size: 460px; font-weight: 700; letter-spacing: -18px; line-height: 0.9;
+    color: rgba(255, 255, 255, 0.045);
+  }
+  #b2-center {
+    position: relative; text-align: center;
+    transform-origin: center center;
+  }
+  #b2-eyebrow {
+    font-size: 38px; font-weight: 600; letter-spacing: 8px;
+    color: #9BA6B8; margin-bottom: 18px;
+  }
+  #b2-word {
+    font-size: 196px; font-weight: 900; letter-spacing: 12px; line-height: 1.05;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFE4DC 58%, #FF785A 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 28px 60px rgba(255, 90, 60, 0.30));
+  }
+  #b2-ring {
+    position: absolute; left: 50%; top: 54%; width: 520px; height: 520px;
+    margin-left: -260px; margin-top: -260px; border-radius: 50%;
+    border: 3px solid rgba(255, 96, 64, 0.7);
+    opacity: 0;
+  }
+  #b2-laser {
+    position: absolute; left: 96px; right: 96px; top: 760px; height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #FF5A3C 20%, #FFB08A 50%, #12D6B0 80%, transparent 100%);
+    transform-origin: center center;
+    box-shadow: 0 0 24px rgba(255, 90, 60, 0.55);
+  }
+
+  /* BEAT 3 & 4: 3D OPTICAL RELAY + LIVE RIBBON */
+  #camera-rig {
+    position: absolute; inset: 0; z-index: 20;
+    perspective: 1800px;
+    transform-style: preserve-3d;
+  }
+  #world-3d {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: 960px 440px;
+  }
+
+  /* 3D floor plane */
+  #floor-plane {
+    position: absolute; left: 80px; top: 120px; width: 1760px; height: 580px;
+    background:
+      radial-gradient(700px 320px at 22% 52%, rgba(18, 214, 176, 0.11), transparent 70%),
+      radial-gradient(760px 340px at 78% 52%, rgba(255, 90, 60, 0.14), transparent 70%),
+      linear-gradient(to right, rgba(255,255,255,0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Relay nodes */
+  #node-robot {
+    position: absolute; left: 210px; top: 258px; width: 320px; height: 320px;
+    transform-style: preserve-3d;
+  }
+  #node-cloud {
+    position: absolute; left: 1390px; top: 258px; width: 320px; height: 320px;
+    transform-style: preserve-3d;
+  }
+  .orbital-disc {
+    position: absolute; inset: 0; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  #robot-disc {
+    background: radial-gradient(circle at 32% 28%, #1C2E33 0%, #0E171D 65%, #090E13 100%);
+    border: 3px solid rgba(18, 214, 176, 0.72);
+    box-shadow:
+      0 32px 72px rgba(0, 0, 0, 0.65),
+      inset 0 2px 18px rgba(18, 214, 176, 0.25),
+      0 0 48px rgba(18, 214, 176, 0.16);
+  }
+  #cloud-disc {
+    background: radial-gradient(circle at 32% 28%, #2E1B1A 0%, #170F12 65%, #0D0A0D 100%);
+    border: 3px solid rgba(255, 94, 62, 0.78);
+    box-shadow:
+      0 32px 72px rgba(0, 0, 0, 0.68),
+      inset 0 2px 22px rgba(255, 94, 62, 0.28),
+      0 0 64px rgba(255, 94, 62, 0.20);
+  }
+  .node-tag {
+    font-family: "StudioMono", monospace;
+    font-size: 26px; font-weight: 600; letter-spacing: 3px;
+    opacity: 0.75; margin-bottom: 8px;
+  }
+  .node-title {
+    font-size: 52px; font-weight: 800; color: #F7FAFC; letter-spacing: -0.5px;
+  }
+  .node-state {
+    margin-top: 14px; font-size: 32px; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 18px; border-radius: 999px;
+  }
+  #cloud-state { color: #FF785A; background: rgba(255, 94, 62, 0.16); }
+
+  /* Optical pulse ring on active node */
+  .pulse-ring {
+    position: absolute; inset: -18px; border-radius: 50%;
+    border: 4px solid transparent; pointer-events: none;
+  }
+  #robot-pulse { border-color: rgba(18, 214, 176, 0.8); opacity: 0; }
+  #cloud-pulse { border-color: rgba(255, 94, 62, 0.85); opacity: 0; }
+
+  /* Stopwatch inside the optical loop */
+  #center-telemetry {
+    position: absolute; left: 560px; top: 322px; width: 800px;
+    text-align: center; pointer-events: none;
+  }
+  #phase-kicker {
+    font-size: 32px; font-weight: 700; letter-spacing: 3px;
+    color: #B4C0D2; margin-bottom: 4px;
+  }
+  #live-timer {
+    font-family: "StudioMono", "StudioLatin", monospace;
+    font-size: 120px; font-weight: 700; letter-spacing: -4px; line-height: 1.02;
+    font-variant-numeric: tabular-nums;
+    color: #FF6347;
+    text-shadow: 0 18px 48px rgba(255, 90, 60, 0.35);
+  }
+  #timer-sub {
+    margin-top: 8px; font-size: 30px; font-weight: 600; color: #94A3B8;
+  }
+
+  /* SVG Fiber Bridge & Optical Packets */
+  #bridge-svg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none;
+  }
+
+  /* BEAT 4: HERO POSTER OVERLAY (PULLBACK SHOCK) */
+  #hero-verdict {
+    position: absolute; left: 104px; right: 104px; top: 124px; height: 470px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 28; pointer-events: none; opacity: 0;
+  }
+  #verdict-left { width: 920px; }
+  #verdict-eyebrow {
+    font-size: 34px; font-weight: 700; letter-spacing: 4px; color: #FF785A;
+    margin-bottom: 18px;
+  }
+  #verdict-headline {
+    font-size: 86px; font-weight: 900; line-height: 1.16; letter-spacing: -1.5px;
+    color: #F8FAFC;
+  }
+  #verdict-cap-pill {
+    transform-origin: left center;
+    display: inline-flex; align-items: center; gap: 16px;
+    margin-top: 30px; padding: 12px 26px; border-radius: 999px;
+    background: rgba(245, 184, 65, 0.15);
+    border: 2px solid rgba(245, 184, 65, 0.65);
+    color: #FCD34D; font-size: 34px; font-weight: 700;
+  }
+  #verdict-right { text-align: right; }
+  #big-pct {
+    font-family: "StudioLatin", sans-serif;
+    font-size: 236px; font-weight: 700; letter-spacing: -10px; line-height: 0.88;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FF9678 48%, #FF4B2B 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 28px 60px rgba(255, 75, 43, 0.35));
+  }
+  #big-pct-label {
+    margin-top: 14px; font-size: 46px; font-weight: 800; color: #F1F5F9;
+    letter-spacing: 1px;
+  }
+  #big-pct-sub {
+    margin-top: 8px; font-size: 32px; font-weight: 600; color: #12D6B0;
+  }
+
+  /* FULL-WIDTH BORDERLESS LIVE RIBBON TIMELINE */
+  #ribbon-wrap {
+    position: absolute; left: 104px; right: 104px; bottom: 184px; height: 150px;
+    z-index: 32; opacity: 0;
+  }
+  #ribbon-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 16px;
+  }
+  #ribbon-title {
+    font-size: 32px; font-weight: 700; color: #CBD5E1; letter-spacing: 1px;
+  }
+  #ribbon-legend {
+    display: flex; gap: 36px; font-size: 30px; font-weight: 700;
+  }
+  .leg-item { display: flex; align-items: center; gap: 10px; }
+  .leg-swatch { width: 22px; height: 12px; border-radius: 6px; }
+  #ribbon-track {
+    position: relative; width: 100%; height: 64px;
+    background: rgba(255, 255, 255, 0.055);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.45);
+  }
+  #ribbon-canvas {
+    position: absolute; inset: 0; width: 1712px; height: 64px;
+  }
+  #ribbon-scale {
+    display: flex; justify-content: space-between; margin-top: 12px;
+    font-family: "StudioMono", monospace; font-size: 26px; font-weight: 600; color: #64748B;
+  }
+
+  /* CLEAN EDITORIAL SUBTITLE (NO BOX) */
+  #sub-scrim {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 175px;
+    pointer-events: none; z-index: 48;
+  }
+  #subtitle {
+    position: absolute; left: 88px; right: 88px; bottom: 48px;
+    text-align: center; font-size: 46px; font-weight: 800; line-height: 1.25;
+    letter-spacing: 0.8px; z-index: 50;
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+
+  <!-- DARK STAGE (BEATS 2–4) -->
+  <div id="stage-dark"></div>
+
+  <!-- BEAT 2: CRASH ZOOM TITLE -->
+  <div id="beat2">
+    <div id="b2-ghost">01</div>
+    <div id="b2-ring"></div>
+    <div id="b2-center">
+      <div id="b2-eyebrow">第一笔隐藏账</div>
+      <div id="b2-word">延 迟</div>
+    </div>
+    <div id="b2-laser"></div>
+  </div>
+
+  <!-- BEAT 3: 3D OPTICAL RELAY STAGE -->
+  <div id="camera-rig">
+    <div id="world-3d">
+      <div id="floor-plane"></div>
+
+      <svg id="bridge-svg" viewBox="0 0 1920 1080">
+        <defs>
+          <linearGradient id="gradUp" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#12D6B0" />
+            <stop offset="55%" stop-color="#FF7A52" />
+            <stop offset="100%" stop-color="#FF4B2B" />
+          </linearGradient>
+          <linearGradient id="gradDown" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#12D6B0" />
+          </linearGradient>
+          <filter id="glowRed" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Upper fiber rail (Robot -> Cloud image upload, arched cleanly above center telemetry) -->
+        <path id="path-up-bg" d="M 505 340 C 760 155, 1160 155, 1415 340"
+              fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="5" stroke-dasharray="10 12" />
+        <path id="path-up-glow" d="M 505 340 C 760 155, 1160 155, 1415 340"
+              fill="none" stroke="url(#gradUp)" stroke-width="8" stroke-linecap="round" filter="url(#glowRed)" />
+
+        <!-- Lower fiber rail (Cloud -> Robot command return, arched cleanly below center telemetry) -->
+        <path id="path-down-bg" d="M 1415 500 C 1160 685, 760 685, 505 500"
+              fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="5" stroke-dasharray="10 12" />
+        <path id="path-down-glow" d="M 1415 500 C 1160 685, 760 685, 505 500"
+              fill="none" stroke="url(#gradDown)" stroke-width="8" stroke-linecap="round" filter="url(#glowCyan)" />
+
+        <!-- Moving optical packet: Image Frame Upload -->
+        <g id="pkt-upload" opacity="0">
+          <rect x="-56" y="-34" width="112" height="68" rx="14" fill="#18222F" stroke="#FF6B4A" stroke-width="4" filter="url(#glowRed)" />
+          <circle cx="-18" cy="-4" r="11" fill="#FF785A" />
+          <polygon points="-28,22 2,-6 28,22" fill="#FFB299" opacity="0.85" />
+          <text x="0" y="-48" text-anchor="middle" fill="#FFB09A" font-size="28" font-weight="700" font-family="StudioSans">画面帧</text>
+        </g>
+
+        <!-- Moving optical packet: Action Command Return -->
+        <g id="pkt-cmd" opacity="0">
+          <rect x="-58" y="-26" width="116" height="52" rx="26" fill="#0B2A2B" stroke="#12D6B0" stroke-width="4" filter="url(#glowCyan)" />
+          <text x="0" y="9" text-anchor="middle" fill="#5EFCE0" font-size="26" font-weight="700" font-family="StudioMono">MOVE()</text>
+        </g>
+      </svg>
+
+      <!-- Left Node: Robot Edge -->
+      <div id="node-robot">
+        <div class="pulse-ring" id="robot-pulse"></div>
+        <div class="orbital-disc" id="robot-disc">
+          <div class="node-tag" style="color:#12D6B0;">EDGE</div>
+          <div class="node-title">真机端</div>
+          <div class="node-state" id="robot-state">拍照采样</div>
+        </div>
+      </div>
+
+      <!-- Right Node: Cloud LLM -->
+      <div id="node-cloud">
+        <div class="pulse-ring" id="cloud-pulse"></div>
+        <div class="orbital-disc" id="cloud-disc">
+          <div class="node-tag" style="color:#FF785A;">CLOUD</div>
+          <div class="node-title">大模型</div>
+          <div class="node-state" id="cloud-state">待命</div>
+        </div>
+      </div>
+
+      <!-- Center Live Stopwatch -->
+      <div id="center-telemetry">
+        <div id="phase-kicker">ROUND 01 · 传图请求</div>
+        <div id="live-timer">0.0 s</div>
+        <div id="timer-sub">真机原地空等云端响应</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAT 4: HERO PULLBACK POSTER -->
+  <div id="hero-verdict">
+    <div id="verdict-left">
+      <div id="verdict-eyebrow">走一步 · 看一步 · 串行等待累积</div>
+      <div id="verdict-headline">真机每动一秒<br/>都要空等云端好几秒</div>
+      <div id="verdict-cap-pill">
+        <span>⚠</span>
+        <span>叠加保守限速 · 总耗时成倍拉长</span>
+      </div>
+    </div>
+    <div id="verdict-right">
+      <div id="big-pct">82%</div>
+      <div id="big-pct-label">全在空等云端</div>
+      <div id="big-pct-sub">仅 18% 在真正执行动作</div>
+    </div>
+  </div>
+
+  <!-- LIVE BORDERLESS RIBBON TIMELINE -->
+  <div id="ribbon-wrap">
+    <div id="ribbon-header">
+      <div id="ribbon-title">真实执行时间带 · 串行接力实况</div>
+      <div id="ribbon-legend">
+        <div class="leg-item" style="color:#FF6B4A;"><span class="leg-swatch" style="background:linear-gradient(90deg,#FF4B2B,#FF785A);"></span>云端等待</div>
+        <div class="leg-item" style="color:#12D6B0;"><span class="leg-swatch" style="background:linear-gradient(90deg,#0EA5E9,#12D6B0);"></span>真机动作</div>
+      </div>
+    </div>
+    <div id="ribbon-track">
+      <canvas id="ribbon-canvas" width="1712" height="64"></canvas>
+    </div>
+    <div id="ribbon-scale">
+      <span>0s</span><span>5s</span><span>10s</span><span>15s</span><span>20s</span><span id="scale-max">26.2s</span>
+    </div>
+  </div>
+
+  <!-- BEAT 1: WARM EDITORIAL OPENING (ON TOP INITIALLY, WIPES OUT AT f101) -->
+  <div id="beat1">
+    <div class="studio-grid"></div>
+    <div id="b1-kicker">03 · 链路解剖 · UNITREE ROBOT SKILLS</div>
+    <div id="b1-rule"></div>
+    <div class="mask-line" id="b1-line1-wrap">
+      <div id="b1-line1">看懂这条接力链路</div>
+    </div>
+    <div class="mask-line" id="b1-line2-wrap">
+      <div id="b1-line2">
+        <span>就明白为什么</span>
+        <span class="ink-pill" id="pill-slow"><span class="bg"></span><span class="txt">慢</span></span>
+        <span>为什么</span>
+        <span class="ink-pill" id="pill-env"><span class="bg"></span><span class="txt">挑环境</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP MINIMAL HEADER -->
+  <div id="top-bar">
+    <div class="chapter-label" id="top-chapter">
+      <span class="dot"></span>
+      <span>03 两笔隐藏账 · 串行延迟</span>
+    </div>
+    <div class="clock-tag" id="top-clock">00:00.0</div>
+  </div>
+
+  <div id="impact-flash"></div>
+  <div id="sub-scrim"></div>
+  <div id="subtitle"></div>
+</div>
+
+<script>
+// 本镜字幕按 30 fps 计，区间左闭右开。
+const CUES = [
+  { sf: 4,   ef: 101, text: "看懂这条链路，就明白它为什么慢、又为什么挑环境。" },
+  { sf: 101, ef: 152, text: "第一笔隐藏账是延迟：" },
+  { sf: 152, ef: 239, text: "每做一步都要把画面传给大模型想好几秒，" },
+  { sf: 239, ef: 352, text: "等大模型想好再行动，行动完又再将最新画面回传，" },
+  { sf: 352, ef: 396, text: "大模型再思考下一步，" },
+  { sf: 396, ef: 485, text: "可以说是实打实的走一步看一步，加上保守限速，" },
+  { sf: 485, ef: 524, text: "花费的时间就更多了，" },
+];
+
+// 插值进度限制在 [0, 1]，出入场前后保持端点状态。
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const invLerp = (a, b, v) => clamp((v - a) / Math.max(1e-6, b - a));
+const easeOutExpo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+const easeInCubic = t => t * t * t;
+const easeInOutQuint = t => (t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2);
+const easeOutBack = (t, s = 1.45) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+
+// Cubic bezier evaluator for exact fiber packet tracking
+function cubicPt(p0, p1, p2, p3, t) {
+  const u = 1 - t;
+  return {
+    x: u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0],
+    y: u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1],
+  };
+}
+const UP_PTS   = [[505, 340], [760, 155], [1160, 155], [1415, 340]];
+const DOWN_PTS = [[1415, 500], [1160, 685], [760, 685], [505, 500]];
+
+const pathUpEl   = document.getElementById("path-up-glow");
+const pathDownEl = document.getElementById("path-down-glow");
+const UP_LEN     = pathUpEl.getTotalLength();
+const DOWN_LEN   = pathDownEl.getTotalLength();
+pathUpEl.style.strokeDasharray = `${UP_LEN}`;
+pathDownEl.style.strokeDasharray = `${DOWN_LEN}`;
+
+const ribbonCanvas = document.getElementById("ribbon-canvas");
+const rctx = ribbonCanvas.getContext("2d");
+const ribbonFont = "700 24px StudioSans, sans-serif";
+const ribbonFontReady = document.fonts.load(ribbonFont);
+
+// Pre-defined multi-round timeline segments (wait in red, act in cyan)
+const ROUNDS = [
+  { type: "wait", dur: 5.2, label: "等云端 5.2s" },
+  { type: "act",  dur: 1.1, label: "动" },
+  { type: "wait", dur: 5.6, label: "等云端 5.6s" },
+  { type: "act",  dur: 1.2, label: "动" },
+  { type: "wait", dur: 4.9, label: "等云端 4.9s" },
+  { type: "act",  dur: 1.3, label: "动" },
+  { type: "wait", dur: 5.8, label: "等云端 5.8s" },
+  { type: "act",  dur: 1.1, label: "动" },
+];
+const TOTAL_SIM_SEC = ROUNDS.reduce((s, r) => s + r.dur, 0); // 26.2s
+
+function drawRibbon(elapsedSec, capActiveProgress) {
+  const W = 1712, H = 64;
+  // 连同当前路径和绘图样式一起重置，跳回片头也不会保留后段画面。
+  rctx.reset();
+  // Subtle tick marks
+  rctx.fillStyle = "rgba(255,255,255,0.06)";
+  for (let i = 1; i < 10; i++) {
+    rctx.fillRect(Math.round((W * i) / 10), 0, 1, H);
+  }
+  let cursor = 0;
+  for (const seg of ROUNDS) {
+    const segStart = cursor;
+    const segEnd = cursor + seg.dur;
+    cursor = segEnd;
+    if (elapsedSec <= segStart) break;
+    const shown = Math.min(seg.dur, elapsedSec - segStart);
+    const x = (segStart / TOTAL_SIM_SEC) * W;
+    const w = Math.max(4, (shown / TOTAL_SIM_SEC) * W - 3);
+    const grad = rctx.createLinearGradient(x, 0, x + w, 0);
+    if (seg.type === "wait") {
+      grad.addColorStop(0, "#E03A24");
+      grad.addColorStop(1, "#FF704D");
+    } else {
+      grad.addColorStop(0, capActiveProgress > 0.2 ? "#F5B841" : "#0EA5E9");
+      grad.addColorStop(1, capActiveProgress > 0.2 ? "#FDE047" : "#12D6B0");
+    }
+    rctx.fillStyle = grad;
+    rctx.beginPath();
+    rctx.roundRect(x + 1, 6, w, H - 12, 8);
+    rctx.fill();
+
+    // Subtle top specular highlight clipped to segment
+    rctx.fillStyle = "rgba(255,255,255,0.22)";
+    rctx.fillRect(x + 6, 8, Math.max(0, w - 12), 2);
+
+    if (seg.type === "wait" && w > 125) {
+      rctx.fillStyle = "#FFFFFF";
+      rctx.font = ribbonFont;
+      rctx.textAlign = "center";
+      rctx.textBaseline = "middle";
+      rctx.fillText(seg.label, x + w / 2, H / 2 + 1);
+    }
+  }
+  // Playhead needle
+  if (elapsedSec > 0 && elapsedSec < TOTAL_SIM_SEC) {
+    const px = (elapsedSec / TOTAL_SIM_SEC) * W;
+    rctx.fillStyle = "#FFFFFF";
+    rctx.fillRect(px - 2, 0, 4, H);
+  }
+}
+
+// 两轮上传各自从零开始。每个阶段给出完整的读数、色彩和光路进度。
+function relayAt(f) {
+  if (f < 196) {
+    const up = easeInOutQuint(invLerp(158, 194, f));
+    return {
+      up, down: 0, elapsed: lerp(0, 0.8, up),
+      robot: "拍照上传", cloud: "接收画面",
+      color: "#12D6B0", background: "rgba(18, 214, 176, 0.14)", timerColor: "#FFB08A",
+      title: "ROUND 01 · 画面传往云端", detail: "每一步都要先将图像发给大模型",
+      robotPulse: invLerp(154, 174, f), robotScale: 1.38,
+    };
+  }
+  if (f < 275) {
+    return {
+      up: 1, down: 0, elapsed: lerp(0.8, 5.2, invLerp(196, 275, f)),
+      robot: "原地空等...", cloud: "推理思考中",
+      color: "#FF785A", background: "rgba(255, 94, 62, 0.16)", timerColor: "#FF4B2B",
+      title: "ROUND 01 · 云端大模型思考", detail: "真机完全静止，只能死等云端返回",
+      cloudPulse: (f - 196) % 24 / 24,
+    };
+  }
+  if (f < 302) {
+    return {
+      up: 1, down: easeInOutQuint(invLerp(275, 298, f)), elapsed: 5.2,
+      robot: "收到指令", cloud: "下发一步",
+      color: "#12D6B0", background: "rgba(18, 214, 176, 0.16)", timerColor: "#12D6B0",
+      title: "ROUND 01 · 返回单步动作", detail: "终于开始执行一个短暂动作",
+    };
+  }
+  if (f < 324) {
+    return {
+      up: 1, down: 1, elapsed: lerp(5.2, 6.3, invLerp(302, 324, f)),
+      robot: "执行中 1.1s", cloud: "等待回传",
+      color: "#12D6B0", background: "rgba(18, 214, 176, 0.22)", timerColor: "#12D6B0",
+      title: "ROUND 01 · 真机执行", detail: "真正动起来的时间，只有短短 1.1 秒",
+      robotPulse: invLerp(302, 322, f), robotScale: 1.35,
+    };
+  }
+  if (f < 358) {
+    const up = easeInOutQuint(invLerp(324, 355, f));
+    return {
+      up, down: 0, elapsed: lerp(6.3, 7.4, up),
+      robot: "再次拍图回传", cloud: "再次接收",
+      color: "#FCD34D", background: "rgba(245, 184, 65, 0.16)", timerColor: "#FFB08A",
+      title: "ROUND 02 · 动完立刻回传新画面", detail: "下一步前，又必须把画面发回云端",
+    };
+  }
+  // 镜头拉远时加速走完剩余轮次。
+  const elapsed = f < 396
+    ? lerp(7.4, 11.9, invLerp(358, 396, f))
+    : lerp(11.9, TOTAL_SIM_SEC, easeInCubic(invLerp(396, 482, f)));
+  return {
+    up: 1, down: 0, elapsed,
+    robot: "再次空等...", cloud: "思考下一步",
+    color: "#FF785A", background: "rgba(255, 94, 62, 0.16)", timerColor: "#FF4B2B",
+    title: "ROUND 02 · 又一轮云端等待", detail: "一轮接一轮，延迟不断叠加",
+    cloudPulse: (f - 358) % 22 / 22,
+  };
+}
+
+function drawPulse(el, progress, scale, peak) {
+  el.style.opacity = progress == null ? "0" : `${(1 - progress) * peak}`;
+  el.style.transform = progress == null ? "none" : `scale(${lerp(1, scale, easeOutExpo(progress))})`;
+}
+
+function drawPacket(el, points, progress) {
+  const pt = cubicPt(...points, progress);
+  el.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+  el.setAttribute("opacity", progress > 0.01 && progress < 0.99 ? "1" : "0");
+}
+
+function renderScene(f) {
+  const beat1 = document.getElementById("beat1");
+  const beat2 = document.getElementById("beat2");
+  const world = document.getElementById("world-3d");
+  const flash = document.getElementById("impact-flash");
+  const topChapter = document.getElementById("top-chapter");
+  const topClock = document.getElementById("top-clock");
+  const subEl = document.getElementById("subtitle");
+  const subScrim = document.getElementById("sub-scrim");
+
+  // Top clock
+  const sec = f / 30.0;
+  topClock.textContent = `00:${sec.toFixed(1).padStart(4, "0")}`;
+
+  // Active subtitle
+  const activeCue = CUES.find(c => f >= c.sf && f < c.ef);
+  subEl.textContent = activeCue ? activeCue.text : "";
+
+  // 片头与暗场共用的字幕和时钟在闪光帧换色。
+  const isLight = f < 101;
+  topChapter.style.color = isLight ? "#1E2430" : "#CBD5E1";
+  topClock.style.color   = isLight ? "#64748B" : "#94A3B8";
+  subEl.style.color      = isLight ? "#14171F" : "#F8FAFC";
+  subEl.style.textShadow = isLight ? "none" : "0 4px 20px rgba(0,0,0,0.85)";
+  subScrim.style.background = isLight
+    ? "linear-gradient(180deg, transparent 0%, rgba(244,242,236,0.92) 70%)"
+    : "linear-gradient(180deg, transparent 0%, rgba(8,10,14,0.88) 72%)";
+
+  // 隐藏时也写回完整状态，让每一帧都能独立渲染。
+  beat1.style.display = f < 106 ? "block" : "none";
+  const exitP = invLerp(98, 105, f);
+  const exitScale = lerp(1.0, 1.38, easeInCubic(exitP));
+  beat1.style.opacity = `${1 - exitP}`;
+  beat1.style.transform = `scale(${exitScale})`;
+
+  // Staggered editorial entrances
+  const pKick = easeOutExpo(invLerp(0, 18, f));
+  document.getElementById("b1-kicker").style.opacity = `${pKick}`;
+  document.getElementById("b1-kicker").style.transform = `translateY(${lerp(24, 0, pKick)}px)`;
+  document.getElementById("b1-rule").style.transform = `scaleX(${easeOutExpo(invLerp(4, 28, f))})`;
+
+  const pL1 = easeOutExpo(invLerp(8, 32, f));
+  document.getElementById("b1-line1").style.transform = `translateY(${lerp(140, 0, pL1)}px)`;
+
+  const pL2 = easeOutExpo(invLerp(24, 48, f));
+  document.getElementById("b1-line2").style.transform = `translateY(${lerp(150, 0, pL2)}px)`;
+
+  // Exact word hits: "慢" spoken at f57, "挑环境" spoken at f83
+  const pSlow = easeOutBack(invLerp(52, 66, f), 1.3);
+  const slowEl = document.getElementById("pill-slow");
+  slowEl.querySelector(".bg").style.transform = `scaleX(${clamp(pSlow, 0, 1.05)})`;
+  slowEl.querySelector(".txt").style.color = pSlow > 0.35 ? "#FFFFFF" : "#14171F";
+
+  const pEnv = easeOutBack(invLerp(74, 88, f), 1.3);
+  const envEl = document.getElementById("pill-env");
+  envEl.querySelector(".bg").style.transform = `scaleX(${clamp(pEnv, 0, 1.05)})`;
+  envEl.querySelector(".txt").style.color = pEnv > 0.35 ? "#FFFFFF" : "#14171F";
+
+  beat2.style.display = f >= 101 && f < 166 ? "flex" : "none";
+  const tIn = invLerp(101, 114, f);
+  const tOut = invLerp(150, 164, f);
+
+  // 闪光是独立叠层，只有撞击后的 10 帧可见。
+  const hitAge = f - 101;
+  flash.style.opacity = hitAge >= 0 && hitAge < 10 ? `${Math.exp(-hitAge / 2.6) * 0.85}` : "0";
+
+  const shake = hitAge >= 0 && hitAge < 8 ? Math.sin(hitAge * 2.9) * 10 * Math.exp(-hitAge / 2.0) : 0;
+  const zScale = lerp(2.2, 1.0, easeOutExpo(tIn)) * lerp(1.0, 0.72, easeInCubic(tOut));
+  const zOpacity = (1 - easeInCubic(tOut));
+  document.getElementById("b2-center").style.transform = `translate(${shake.toFixed(1)}px, ${(lerp(0, -140, easeInCubic(tOut))).toFixed(1)}px) scale(${zScale.toFixed(4)})`;
+  document.getElementById("b2-center").style.opacity = `${zOpacity}`;
+
+  // Ghost 01 parallax drift
+  document.getElementById("b2-ghost").style.opacity = `${easeOutCubic(tIn) * zOpacity}`;
+  document.getElementById("b2-ghost").style.transform = `translateX(${lerp(-60, 10, easeOutExpo(invLerp(101, 152, f)))}px)`;
+
+  // “延迟”落定时扩散一圈。
+  const pWord = invLerp(133, 154, f);
+  const ring = document.getElementById("b2-ring");
+  ring.style.opacity = f >= 133 ? `${(1 - pWord) * 0.75 * zOpacity}` : "0";
+  ring.style.transform = `scale(${lerp(0.65, 2.05, easeOutExpo(pWord))})`;
+
+  // Horizontal laser ruler snaps open
+  const pLaser = easeOutExpo(invLerp(112, 140, f));
+  document.getElementById("b2-laser").style.transform = `scaleX(${pLaser})`;
+  document.getElementById("b2-laser").style.opacity = `${zOpacity}`;
+
+  const enter3 = easeOutExpo(invLerp(152, 174, f));
+  const pullback = easeInOutQuint(invLerp(392, 434, f));
+
+  // 斜角入场，沿光路横移，最后拉远。
+  const rotX = lerp(28, 18, enter3) * (1 - pullback);
+  const rotY = lerp(-10, 6, invLerp(152, 392, f)) * (1 - pullback);
+  const camScale = lerp(0.88, 1.0, enter3) * lerp(1.0, 0.72, pullback);
+  const camY = lerp(60, 0, enter3) + lerp(0, -190, pullback);
+  const worldOpacity = enter3 * (1 - clamp(pullback * 1.35));
+
+  world.style.opacity = `${worldOpacity}`;
+  world.style.transform = `translateY(${camY.toFixed(1)}px) scale(${camScale.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+  const phase = relayAt(f);
+  const robot = document.getElementById("robot-state");
+  robot.textContent = phase.robot;
+  robot.style.color = phase.color;
+  robot.style.background = phase.background;
+  document.getElementById("cloud-state").textContent = phase.cloud;
+  document.getElementById("phase-kicker").textContent = phase.title;
+  document.getElementById("timer-sub").textContent = phase.detail;
+  const timer = document.getElementById("live-timer");
+  timer.textContent = `${phase.elapsed.toFixed(1)} s`;
+  timer.style.color = phase.timerColor;
+  drawPulse(document.getElementById("robot-pulse"), phase.robotPulse, phase.robotScale, 0.9);
+  drawPulse(document.getElementById("cloud-pulse"), phase.cloudPulse, 1.32, 0.85);
+
+  pathUpEl.style.strokeDashoffset = `${UP_LEN * (1 - phase.up)}`;
+  pathDownEl.style.strokeDashoffset = `${DOWN_LEN * (1 - phase.down)}`;
+  drawPacket(document.getElementById("pkt-upload"), UP_PTS, phase.up);
+  drawPacket(document.getElementById("pkt-cmd"), DOWN_PTS, phase.down);
+
+  const ribbonWrap = document.getElementById("ribbon-wrap");
+  const ribIn = easeOutExpo(invLerp(162, 186, f));
+  ribbonWrap.style.opacity = `${ribIn}`;
+  ribbonWrap.style.transform = `translateY(${lerp(36, 0, ribIn)}px)`;
+  const capP = easeOutBack(invLerp(460, 480, f), 1.3);
+  drawRibbon(phase.elapsed, capP);
+
+  const heroVerdict = document.getElementById("hero-verdict");
+  const pHero = easeOutExpo(invLerp(400, 434, f));
+  heroVerdict.style.opacity = `${pHero}`;
+  heroVerdict.style.transform = `translateY(${lerp(42, 0, pHero)}px)`;
+
+  // 读数落定后保持到片尾。
+  const pctP = easeOutExpo(invLerp(412, 476, f));
+  const pctVal = Math.round(lerp(35, 82, pctP));
+  document.getElementById("big-pct").textContent = `${pctVal}%`;
+
+  // Speed cap pill pops exactly on "加上保守限速" (f462)
+  const pillEl = document.getElementById("verdict-cap-pill");
+  pillEl.style.opacity = `${clamp(capP, 0, 1)}`;
+  pillEl.style.transform = `scale(${lerp(0.84, 1.0, clamp(capP, 0, 1.04))})`;
+}
+
+// Canvas 文字一旦画出不会自动换字体，首次绘制等字库就绪。
+window.renderFrame = function(f) {
+  if (document.fonts.check(ribbonFont)) return renderScene(f);
+  return ribbonFontReady.then(() => renderScene(f));
+};
+
+window.renderFrame(0);
+</script>
+</body>
+</html>

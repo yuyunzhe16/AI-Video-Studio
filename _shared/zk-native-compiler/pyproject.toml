@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zk-native-compiler"
+description = "Narration synthesis, web scene rendering, FFmpeg mixing and video QA"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+
+[project.scripts]
+zk-native = "zk_native.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zk_native*"]
+
+[tool.setuptools.package-data]
+zk_native = ["assets/*.mjs", "assets/*.html"]
+
+[tool.setuptools.data-files]
+"share/zk-native-compiler" = ["pronunciation.json"]

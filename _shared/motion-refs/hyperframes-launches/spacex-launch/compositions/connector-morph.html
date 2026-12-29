@@ -1,0 +1,421 @@
+<!-- AI Video Studio edition: neutral illustrative marks or placeholder contact. -->
+<template id="connector-morph-template">
+  <div id="cm-root" data-composition-id="connector-morph" data-width="1920" data-height="1080" data-duration="6.7">
+    <style>
+      /* local fonts (captured woff2, font-display:block) */
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-400-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-400-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-500-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-500-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-600-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-600-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-700-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-700-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-400-latin-ext-e36b6b.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-400-latin-78bd98.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-500-latin-ext-e36b6b.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-500-latin-78bd98.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-400-latin-ext-7a09be.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-400-latin-f0c28d.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-500-latin-ext-7a09be.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-500-latin-f0c28d.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-600-latin-ext-7a09be.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-600-latin-f0c28d.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-400-latin-ext-62a811.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-400-latin-53329b.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-500-latin-ext-62a811.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-500-latin-53329b.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      #cm-root{
+        --paper:#030404; --ink:#F4F4F0; --muted:#A7A7A2; --clay:#F4F4F0;
+        --surface:#171717; --surface-2:#111211; --hairline:#2B2B2B; --hairline-soft:#252525;
+        --on-accent:#030404; --clay-text:#F4F4F0;
+        --menu:#202020; --menu-ink:#F4F4F0; --menu-muted:#A7A7A2;
+        --menu-line:#2B2B2B; --menu-hover:#303030; --blue:#F4F4F0; --toggle-off:#4A4A48;
+        --f-body:"Hanken Grotesk","Inter",system-ui,sans-serif;
+        --f-mono:"Spline Sans Mono","IBM Plex Mono",monospace;
+        position:relative;width:1920px;height:1080px;overflow:hidden;
+        background:var(--paper);container-type:size;font-family:"Hanken Grotesk","Inter",system-ui,sans-serif;color:var(--ink);
+      }
+      #cm-root *,
+      #cm-root *::before,
+      #cm-root *::after{box-sizing:border-box;margin:0;padding:0}
+      #cm-root::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+        background:radial-gradient(circle, rgba(244,244,240,.025) 1px, transparent 1px) 0 0/34px 34px}
+
+      #cm-root .grok-chrome{position:absolute;inset:0;z-index:5;pointer-events:none;color:var(--ink);opacity:.94}
+      #cm-root .grok-chrome::before{content:"";position:absolute;inset:0;border:0;box-shadow:none}
+      #cm-root .intro-lockup{position:absolute;left:50%;top:25.5%;transform:translate(-50%,-50%);display:grid;place-items:center}
+      #cm-root .grok-wordmark{display:block;width:23cqw;height:8.6cqw;color:#F4F4F0;overflow:visible}
+
+      #cm-root .morphbox{position:absolute;left:50%;top:50%;
+        overflow:hidden;z-index:6;background:var(--surface);border:1.5px solid var(--hairline-soft);
+        box-shadow:0 4px 12px rgba(0,0,0,.05), 0 48px 110px -40px rgba(0,0,0,.4)}
+      #cm-root .layer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:opacity}
+
+      #cm-root .lplus{width:12cqw;height:12cqw;display:grid;place-items:center}
+      #cm-root .lplus svg{width:5.4cqw;height:5.4cqw;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round}
+
+      #cm-root .lmenu{width:42cqw;padding:1cqw}
+      #cm-root .lmenu .row{display:flex;align-items:center;gap:1.5cqw;height:5.2cqw;padding:0 1.6cqw;border-radius:1.1cqw;white-space:nowrap;color:var(--menu-ink);font-size:2.05cqw;line-height:1}
+      #cm-root .lmenu .ic{width:2.8cqw;height:2.8cqw;flex:0 0 auto;display:grid;place-items:center}
+      #cm-root .lmenu .ic svg{width:2.8cqw;height:2.8cqw;stroke:var(--menu-ink);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      #cm-root .lmenu .lbl{flex:1 1 auto;font-weight:500;letter-spacing:-.01em}
+      #cm-root .lmenu .tr svg{width:2.3cqw;height:2.3cqw;stroke:var(--menu-muted);stroke-width:1.8;fill:none}
+      #cm-root .lmenu .sc{font-family:"Spline Sans Mono","IBM Plex Mono",monospace;font-size:1.55cqw;color:var(--menu-muted)}
+      #cm-root .lmenu .check svg{stroke:var(--blue);stroke-width:2.2;width:2.3cqw;height:2.3cqw}
+      #cm-root .lmenu .divider{height:1.5px;background:var(--menu-line);margin:.7cqw 1.6cqw}
+      #cm-root .row.hi{background:var(--menu-hover)}
+
+      #cm-root .lconn{width:48cqw;padding:1.1cqw}
+      #cm-root .lconn .row{display:flex;align-items:center;gap:1.6cqw;height:8.2cqw;padding:0 1.9cqw;border-radius:1.3cqw;white-space:nowrap;color:var(--menu-ink);font-size:2.65cqw;line-height:1}
+      #cm-root .lconn .ic{width:3.5cqw;height:3.5cqw;flex:0 0 auto;display:grid;place-items:center}
+      #cm-root .lconn .ic svg{width:3.5cqw;height:3.5cqw;stroke:var(--menu-ink);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      #cm-root .lconn .lbl{flex:1 1 auto;font-weight:500;letter-spacing:-.01em}
+      #cm-root .lconn .tr svg{width:3cqw;height:3cqw;stroke:var(--menu-muted);stroke-width:1.8;fill:none}
+      #cm-root .lconn .divider{height:1.5px;background:var(--menu-line);margin:.75cqw 1.9cqw}
+      #cm-root .lconn .sub{display:block;font-size:2.1cqw;color:var(--menu-muted);font-weight:400;margin-top:.5cqw}
+      #cm-root .app{width:4.6cqw;height:4.6cqw;border-radius:1.1cqw;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+      #cm-root .app.orb{background:transparent;border-radius:0}
+      #cm-root .app.orb svg,
+      #cm-root .app.orb img{width:100%;height:100%;display:block}
+
+      #cm-root .toggle{width:6.4cqw;height:3.6cqw;border-radius:999px;background:var(--toggle-off);position:relative;flex:0 0 auto}
+      #cm-root .toggle .knob{position:absolute;top:.5cqw;left:.5cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#A7A7A2;box-shadow:0 2px 6px rgba(0,0,0,.28)}
+
+      /* the first frame starts from Grok's one-line composer; it mirrors chat-response for the hard cut */
+      #cm-root .composer-shell{position:absolute;left:50%;top:51.5%;transform:translate(-50%,-50%);z-index:4;
+        width:96cqw;height:8.8cqw;background:#171717;border:1.5px solid var(--hairline-soft);
+        border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.05), 0 34px 80px -30px rgba(0,0,0,.32)}
+      #cm-root .lcomposer{width:96cqw;height:8.8cqw;position:relative}
+      #cm-root .composer-shell .inrow,#cm-root .lcomposer .inrow{position:absolute;left:6.9cqw;right:28cqw;top:50%;height:3.4cqw;transform:translateY(-50%)}
+      #cm-root .composer-shell .ph,#cm-root .lcomposer .ph{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:2.55cqw;line-height:1;color:#A7A7A2;font-weight:500;letter-spacing:0;white-space:nowrap}
+      #cm-root .composer-shell .ph .w,#cm-root .lcomposer .ph .w{display:inline-block;will-change:transform,opacity}
+      #cm-root .composer-shell .barrow,#cm-root .lcomposer .barrow{position:absolute;inset:0 9.1cqw 0 1.35cqw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+      #cm-root .composer-shell .left,#cm-root .composer-shell .right,#cm-root .lcomposer .left,#cm-root .lcomposer .right{display:flex;align-items:center;gap:1.35cqw}
+      #cm-root .cbtn{height:4.9cqw;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--ink);font-size:1.95cqw;font-weight:500}
+      #cm-root .cbtn.icon{width:4.9cqw;padding:0}
+      #cm-root .cbtn svg{width:2.8cqw;height:2.8cqw;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+      #cm-root .composer-shell .plus{transform-origin:50% 50%}
+      #cm-root .model{display:flex;align-items:center;gap:.75cqw;font-size:2.05cqw;color:var(--ink);font-weight:600;margin-right:.6cqw}
+      #cm-root .model svg{width:2.1cqw;height:2.1cqw;stroke:var(--muted);stroke-width:2.2;fill:none}
+      #cm-root .mic{width:4.3cqw;height:4.3cqw;display:grid;place-items:center;color:var(--ink)}
+      #cm-root .mic svg{width:2.8cqw;height:2.8cqw;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      #cm-root .composer-shell .send,#cm-root .lcomposer .send{position:absolute;right:1.45cqw;top:50%;transform:translateY(-50%);width:6.2cqw;height:6.2cqw;border-radius:50%;background:var(--clay);display:grid;place-items:center;color:var(--on-accent)}
+      #cm-root .composer-shell .send svg,#cm-root .lcomposer .send svg{width:3.4cqw;height:3.4cqw;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+      #cm-root .cursor{position:absolute;left:50%;top:115%;width:7cqw;height:7cqw;z-index:20;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));pointer-events:none}
+    </style>
+
+	    <div class="grok-chrome" id="grokChrome">
+	      <div class="intro-lockup">
+	        <svg class="grok-wordmark" width="320" height="64" viewBox="0 0 88 33" fill="none" xmlns="http://www.w3.org/2000/svg" variant="hero" aria-label="Grok"><path fill="currentColor" d="M44 3.96l12.54 12.54l-12.54 12.54l-12.54 -12.54Z"/></svg>
+	      </div>
+	    </div>
+
+	    <div class="composer-shell" id="composerShell">
+	      <div class="inrow">
+	        <div class="ph">Ask Grok</div>
+	      </div>
+	      <div class="barrow">
+	        <div class="left">
+	          <div class="cbtn icon plus" id="plusButton"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+	        </div>
+	        <div class="right">
+	          <div class="model">Fast <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+	          <div class="mic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div>
+	        </div>
+	      </div>
+	      <div class="send"><svg viewBox="0 0 24 24"><path d="M5 12v0M8.5 8.5v7M12 5.5v13M15.5 8.5v7M19 12v0"/></svg></div>
+	    </div>
+
+	    <div class="morphbox" id="box" data-layout-ignore data-layout-allow-overflow="true" data-layout-allow-overlap="true">
+	      <div class="layer lplus" id="lplus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+	      <div class="layer lmenu" id="lmenu"></div>
+	      <div class="layer lconn" id="lconn"></div>
+	      <div class="layer lcomposer" id="lcomposer" data-layout-ignore>
+	        <div class="inrow">
+	          <div class="ph">Ask Grok</div>
+	        </div>
+        <div class="barrow">
+          <div class="left">
+            <div class="cbtn icon plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="right">
+            <div class="model">Fast <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+            <div class="mic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div>
+          </div>
+        </div>
+        <div class="send"><svg viewBox="0 0 24 24"><path d="M5 12v0M8.5 8.5v7M12 5.5v13M15.5 8.5v7M19 12v0"/></svg></div>
+      </div>
+    </div>
+    <svg class="cursor" id="cursor" viewBox="0 0 28 28" data-layout-allow-overflow="true">
+      <path d="M6 4 L6 23 L11 18 L14.5 25 L17.5 23.6 L14 17 L21 17 Z" fill="#1c1c1c" stroke="#F4F4F0" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+    (function(){
+    const root=document.querySelector('[data-composition-id="connector-morph"]');
+    const I={paperclip:`<svg viewBox="0 0 24 24"><path d="M21 9.5l-9.2 9.2a4 4 0 0 1-5.7-5.7l9-9a2.6 2.6 0 0 1 3.7 3.7l-9 9a1.2 1.2 0 0 1-1.7-1.7l8.3-8.3"/></svg>`,
+    tray:`<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M4 10h16"/></svg>`,
+    scroll:`<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>`,
+    grid:`<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="3"/></svg>`,
+    plug:`<svg viewBox="0 0 24 24"><path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 0 1-12 0z M12 18v3"/></svg>`,
+    signpost:`<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h11l3 2.5L16 12H5z"/></svg>`,
+    research:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 12l2 2 4-5"/><path d="M20 20l-3.2-3.2"/></svg>`,
+    globe:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>`,
+    feather:`<svg viewBox="0 0 24 24"><path d="M20 5c-7 0-13 5-13 12l-3 2 2-3c0-1 8-3 11-8M9 15h6"/></svg>`,
+    check:`<svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-11"/></svg>`,
+    chev:`<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`,
+    briefcase:`<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>`,
+    plus:`<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`,
+    search:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`};
+    const ORB=`<span class="app orb"><svg width="286" height="286" viewBox="0 0 286 286" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M143 34.32l108.68 108.68l-108.68 108.68l-108.68 -108.68Z"/></svg></span>`;
+
+    const MENU=[{ic:'paperclip',lbl:'Upload a file'},{ic:'tray',lbl:'Recent',chev:1},{div:1},{ic:'scroll',lbl:'Skills',chev:1},{ic:'grid',lbl:'Connectors',chev:1,id:'connectors'}];
+    const CONN=[{orb:1,lbl:'HyperFrames by HeyGen',id:'hyper'},{div:1},{ic:'plus',lbl:'Add connector'}];
+
+    function rowsMenu(){return MENU.map(r=>{if(r.div)return`<div class="divider"></div>`;let tr=r.sc?`<span class="sc">${r.sc}</span>`:r.check?`<span class="tr check">${I.check}</span>`:r.chev?`<span class="tr">${I.chev}</span>`:'';return`<div class="row" data-id="${r.id||''}"><span class="ic">${I[r.ic]}</span><span class="lbl">${r.lbl}</span>${tr}</div>`;}).join('');}
+    function rowsConn(){return CONN.map(r=>{if(r.div)return`<div class="divider"></div>`;if(r.orb)return`<div class="row" data-id="${r.id||''}">${ORB}<span class="lbl">${r.lbl}</span><span class="toggle" data-toggle="${r.id||''}"><span class="knob"></span></span></div>`;let tr=r.chev?`<span class="tr">${I.chev}</span>`:'';let lbl=r.sub?`<span class="lbl">${r.lbl}<span class="sub">${r.sub}</span></span>`:`<span class="lbl">${r.lbl}</span>`;return`<div class="row"><span class="ic">${I[r.ic]}</span>${lbl}${tr}</div>`;}).join('');}
+    root.querySelector('#lmenu').innerHTML=rowsMenu();
+    root.querySelector('#lconn').innerHTML=rowsConn();
+
+    const box=root.querySelector('#box'),cursor=root.querySelector('#cursor'),grokChrome=root.querySelector('#grokChrome');
+    const composerShell=root.querySelector('#composerShell'),plusButton=root.querySelector('#plusButton'),plusGlyph=plusButton.querySelector('svg');
+
+    const Lp=root.querySelector('#lplus'),Lm=root.querySelector('#lmenu'),Lc=root.querySelector('#lconn'),Lb=root.querySelector('#lcomposer');
+    // split the visible composer placeholder into word spans for the subtle final shimmer
+    const ph=composerShell.querySelector('.ph');
+    ph.innerHTML=ph.textContent.trim().split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+    const phWords=ph.querySelectorAll('.w');
+    const hyTog=Lc.querySelector('[data-toggle="hyper"]'),hyKnob=hyTog.querySelector('.knob');
+    const rowConnectors=Lm.querySelector('[data-id="connectors"]'),rowHyper=Lc.querySelector('[data-id="hyper"]');
+
+    // start on the full Grok composer; the connector popover grows out of its embedded plus button
+    gsap.set(composerShell,{opacity:1,scale:1});
+    gsap.set(plusGlyph,{rotation:0,transformOrigin:'50% 50%'});
+    gsap.set(box,{xPercent:-50,yPercent:-50,left:'5.7%',top:'51.5%',width:'4.9cqw',height:'4.9cqw',borderRadius:'2.45cqw',
+      backgroundColor:'rgba(32,32,32,0)',borderColor:'rgba(43,43,43,0)',
+      boxShadow:'0 4px 12px rgba(0,0,0,.05), 0 48px 110px -40px rgba(0,0,0,.4)',opacity:0,scale:0.92});
+    gsap.set([Lp,Lm,Lc,Lb],{opacity:0});
+    gsap.set(phWords,{opacity:1,y:0});
+
+    const E='power3.out';
+    const tl=gsap.timeline({paused:true,defaults:{ease:E}});
+    // cursor enters to the real plus button inside the Grok composer
+    tl.fromTo(cursor,{left:'5.7%',top:'115%'},{left:'5.7%',top:'51.9%',duration:.92,ease:E},0.3);
+    // CLICK — only the embedded plus reacts; the composer remains anchored for the whole intro
+    tl.to(plusButton,{scale:0.94,backgroundColor:'rgba(48,48,48,1)',borderColor:'rgba(74,74,72,1)',duration:.12,ease:'power2.out',overwrite:'auto'},1.6);
+    tl.to(plusGlyph,{rotation:45,duration:.18,ease:'power2.out',overwrite:'auto'},1.6);
+    tl.to(plusButton,{scale:1,backgroundColor:'rgba(48,48,48,0)',borderColor:'rgba(74,74,72,0)',duration:.18,ease:'power2.inOut',overwrite:'auto'},1.72);
+    tl.to(cursor,{scale:0.84,duration:.1,ease:'power2.in',transformOrigin:'21% 14%'},1.6);
+    tl.to(cursor,{scale:1,duration:.22,ease:'power2.out',transformOrigin:'21% 14%'},1.71);
+    // POPUP 1: composer plus -> Grok's attachment menu
+    tl.to(grokChrome,{opacity:0,duration:.35,ease:'power2.out'},1.95);
+    tl.to(box,{opacity:1,duration:.05},1.88);
+    tl.to(box,{left:'21.5%',top:'62%',width:'42cqw',height:'29cqw',borderRadius:'1.6cqw',backgroundColor:'#202020',borderColor:'#2B2B2B',scale:1,duration:.58},1.9);
+    tl.to(Lm,{opacity:1,duration:.34},2.15);
+    // cursor → Connectors row, highlight (tweened bg → seek-accurate)
+    tl.to(cursor,{left:'33.4%',top:'71.5%',duration:.5},2.6);
+    // fade the hover highlight in from the SAME hue at 0 alpha (starting from transparent-black would
+    // interpolate through a dark gray mid-tween — that was the "dark click flash")
+    tl.fromTo(rowConnectors,{backgroundColor:'rgba(48,48,48,0)'},{backgroundColor:'rgba(48,48,48,1)',duration:.14},2.93);
+    // cursor TAPS the Connectors tile (cursor-only tap; no dark react — that's the +'s alone)
+    tl.to(cursor,{scale:0.84,duration:.1,ease:'power2.in',transformOrigin:'21% 14%'},3.1);
+    tl.to(cursor,{scale:1,duration:.22,ease:'power2.out',transformOrigin:'21% 14%'},3.2);
+    // MORPH 2: menu → connector card (opens on the click)
+    tl.to(box,{left:'43%',top:'75%',width:'48cqw',height:'20cqw',duration:.55},3.3);
+    tl.to(Lm,{opacity:0,duration:.26},3.3);
+    tl.to(Lc,{opacity:1,duration:.32},3.52);
+    // cursor straight up to the HyperFrames by HeyGen toggle
+    tl.to(cursor,{left:'60.5%',top:'65.5%',duration:.6,ease:E},3.7);
+    // row highlights as the cursor arrives
+    tl.fromTo(rowHyper,{backgroundColor:'rgba(48,48,48,0)'},{backgroundColor:'rgba(48,48,48,1)',duration:.16},4.2);
+    // cursor TAPS the toggle (same tap as the +) — no darker button-shader react
+    tl.to(cursor,{scale:0.84,duration:.1,ease:'power2.in',transformOrigin:'21% 14%'},4.3);
+    tl.to(cursor,{scale:1,duration:.22,ease:'power2.out',transformOrigin:'21% 14%'},4.4);
+    // flip the toggle ON
+    tl.to(hyTog,{backgroundColor:'#F4F4F0',duration:.28},4.37);
+    tl.to(hyKnob,{x:'2.8cqw',backgroundColor:'#030404',duration:.28},4.37);
+    tl.to(rowHyper,{backgroundColor:'rgba(48,48,48,0)',duration:.22},4.85);
+    // close the connector card; the full composer has stayed visible underneath the whole time
+    tl.to(cursor,{left:'50%',top:'73%',duration:.62,ease:E},4.95);
+    tl.to(plusGlyph,{rotation:0,duration:.22,ease:'power2.out',overwrite:'auto'},4.95);
+    tl.to(box,{opacity:0,scale:.96,duration:.32,ease:'power2.out'},4.95);
+    tl.to(Lc,{opacity:0,duration:.28},4.95);
+    // PLACEHOLDER: a monochrome shimmer confirms the ready state before the hard cut to chat
+    tl.to(phWords,{keyframes:{color:['#A7A7A2','#F4F4F0','#A7A7A2']},duration:.5,stagger:0.055,ease:'sine.inOut'},5.53);
+    // CUT-THE-CURVE: in the last 0.3s the cursor starts moving toward the chat's click point —
+    // it covers the first 1/3 of the path (accelerating); chat-response picks it up at the same
+    // position AND velocity (1:2 split, power2.in→power2.out) so the cut to the next scene is seamless.
+    tl.to(cursor,{left:'40.7%',top:'63.7%',duration:.3,ease:'power2.in'},6.4);
+    // hold the final frame so the timeline duration matches data-duration (HF shows the comp for the timeline's length)
+    tl.to(composerShell,{opacity:1,duration:.4},6.3);
+
+    // register with the HyperFrames runtime
+    window.__timelines=window.__timelines||{};
+    window.__timelines["connector-morph"]=tl;
+
+    // local dev helpers (ignored by the HF runtime): ?t= seek, ?dev=1 autoplay
+    const q=new URLSearchParams(location.search);
+    if(q.has('t')){tl.seek(parseFloat(q.get('t'))||0);}
+    else if(q.get('dev')==='1'){tl.play();}
+    })();
+    </script>
+  </div>
+</template>

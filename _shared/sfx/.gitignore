@@ -1,0 +1,18 @@
+# Only the listed studio-made effects belong in the public tree.
+!/alert-warn.mp3
+!/confirm-ok.mp3
+!/data-pulse.mp3
+!/data-tick.mp3
+!/glitch-snap.mp3
+!/hud-lock.mp3
+!/keyboard.mp3
+!/paper-flip.mp3
+!/pop.mp3
+!/riser-cine.mp3
+!/scan-sweep.mp3
+!/servo-whirr.mp3
+!/sparkle.mp3
+!/ui-card-in.mp3
+!/ui-tick.mp3
+!/ui-toggle.mp3
+!/whoosh-big.mp3

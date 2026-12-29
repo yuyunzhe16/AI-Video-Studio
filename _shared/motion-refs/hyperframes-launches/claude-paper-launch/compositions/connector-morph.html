@@ -1,0 +1,397 @@
+<!-- AI Video Studio edition: neutral illustrative marks or placeholder contact. -->
+<template id="connector-morph-template">
+  <div id="cm-root" data-composition-id="connector-morph" data-width="1920" data-height="1080" data-duration="6.7">
+    <style>
+      /* local fonts (captured woff2, font-display:block) */
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-400-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-400-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-500-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-500-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-600-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-600-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-700-latin-ext-d9a6a0.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        src: url(fonts/HankenGrotesk-normal-700-latin-fe1634.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-400-latin-ext-e36b6b.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-400-latin-78bd98.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-500-latin-ext-e36b6b.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-italic-500-latin-78bd98.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-400-latin-ext-7a09be.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-400-latin-f0c28d.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-500-latin-ext-7a09be.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-500-latin-f0c28d.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-600-latin-ext-7a09be.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url(fonts/Newsreader-normal-600-latin-f0c28d.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-400-latin-ext-62a811.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-400-latin-53329b.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-500-latin-ext-62a811.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: block;
+        src: url(fonts/SplineSansMono-normal-500-latin-53329b.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      #cm-root{
+        --paper:#F0EEE6; --ink:#262624; --muted:#6F6E66; --clay:#D97757;
+        --surface:#FAF9F5; --surface-2:#F4F1E6; --hairline:#DCD8CC; --hairline-soft:#E7E3D6;
+        --on-accent:#FBF7F0; --clay-text:#A8472A;
+        --menu:#FFFFFF; --menu-ink:#1F1E1C; --menu-muted:#8A877E;
+        --menu-line:#ECEAE3; --menu-hover:#F3F1EB; --blue:#2D6DF6; --toggle-off:#D8D5CC;
+        --f-body:"Hanken Grotesk","Inter",system-ui,sans-serif;
+        --f-mono:"Spline Sans Mono","IBM Plex Mono",monospace;
+        position:relative;width:1920px;height:1080px;overflow:hidden;
+        background:var(--paper);container-type:size;font-family:var(--f-body);color:var(--ink);
+      }
+      #cm-root *,
+      #cm-root *::before,
+      #cm-root *::after{box-sizing:border-box;margin:0;padding:0}
+      #cm-root::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+        background:radial-gradient(circle, rgba(38,36,30,.025) 1px, transparent 1px) 0 0/34px 34px}
+
+      #cm-root .morphbox{position:absolute;left:50%;top:50%;
+        overflow:hidden;z-index:6;background:var(--surface);border:1.5px solid var(--hairline-soft);
+        box-shadow:0 4px 12px rgba(38,38,36,.05), 0 48px 110px -40px rgba(38,38,36,.4)}
+      #cm-root .layer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:opacity}
+
+      #cm-root .lplus{width:12cqw;height:12cqw;display:grid;place-items:center}
+      #cm-root .lplus svg{width:5.4cqw;height:5.4cqw;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round}
+
+      #cm-root .lmenu{width:42cqw;padding:1cqw}
+      #cm-root .lmenu .row{display:flex;align-items:center;gap:1.5cqw;height:5.2cqw;padding:0 1.6cqw;border-radius:1.1cqw;white-space:nowrap;color:var(--menu-ink);font-size:2.05cqw;line-height:1}
+      #cm-root .lmenu .ic{width:2.8cqw;height:2.8cqw;flex:0 0 auto;display:grid;place-items:center}
+      #cm-root .lmenu .ic svg{width:2.8cqw;height:2.8cqw;stroke:var(--menu-ink);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      #cm-root .lmenu .lbl{flex:1 1 auto;font-weight:500;letter-spacing:-.01em}
+      #cm-root .lmenu .tr svg{width:2.3cqw;height:2.3cqw;stroke:var(--menu-muted);stroke-width:1.8;fill:none}
+      #cm-root .lmenu .sc{font-family:var(--f-mono);font-size:1.55cqw;color:var(--menu-muted)}
+      #cm-root .lmenu .check svg{stroke:var(--blue);stroke-width:2.2;width:2.3cqw;height:2.3cqw}
+      #cm-root .lmenu .divider{height:1.5px;background:var(--menu-line);margin:.7cqw 1.6cqw}
+      #cm-root .row.hi{background:var(--menu-hover)}
+
+      #cm-root .lconn{width:58cqw;padding:1.4cqw}
+      #cm-root .lconn .row{display:flex;align-items:center;gap:2.2cqw;height:9.5cqw;padding:0 2.4cqw;border-radius:1.6cqw;white-space:nowrap;color:var(--menu-ink);font-size:3.2cqw;line-height:1}
+      #cm-root .lconn .ic{width:4cqw;height:4cqw;flex:0 0 auto;display:grid;place-items:center}
+      #cm-root .lconn .ic svg{width:4cqw;height:4cqw;stroke:var(--menu-ink);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      #cm-root .lconn .lbl{flex:1 1 auto;font-weight:500;letter-spacing:-.01em}
+      #cm-root .lconn .tr svg{width:3cqw;height:3cqw;stroke:var(--menu-muted);stroke-width:1.8;fill:none}
+      #cm-root .lconn .divider{height:1.5px;background:var(--menu-line);margin:1cqw 2.4cqw}
+      #cm-root .lconn .sub{display:block;font-size:2.1cqw;color:var(--menu-muted);font-weight:400;margin-top:.5cqw}
+      #cm-root .app{width:5.4cqw;height:5.4cqw;border-radius:1.3cqw;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+      #cm-root .app.orb{background:transparent;border-radius:0}
+      #cm-root .app.orb svg,
+      #cm-root .app.orb img{width:100%;height:100%;display:block}
+
+      #cm-root .toggle{width:7cqw;height:4cqw;border-radius:999px;background:var(--toggle-off);position:relative;flex:0 0 auto}
+      #cm-root .toggle .knob{position:absolute;top:.5cqw;left:.5cqw;width:3cqw;height:3cqw;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.28)}
+
+      /* end composer mirrors chat-response's .composer exactly so the cut to comp2 is seamless */
+      #cm-root .lcomposer{width:84cqw;height:18cqw;position:relative}
+      #cm-root .lcomposer .inrow{position:absolute;left:3.4cqw;right:3.4cqw;top:2.9cqw;height:3.4cqw}
+      #cm-root .lcomposer .ph{position:absolute;left:0;top:0;font-size:2.7cqw;line-height:1;color:#9b988f;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+      #cm-root .lcomposer .ph .w{display:inline-block;will-change:transform,opacity}
+      #cm-root .lcomposer .barrow{position:absolute;left:3.4cqw;right:10.5cqw;bottom:2.6cqw;display:flex;align-items:center;justify-content:space-between}
+      #cm-root .lcomposer .left,#cm-root .lcomposer .right{display:flex;align-items:center;gap:1.4cqw}
+      #cm-root .cbtn{height:5.2cqw;display:flex;align-items:center;gap:1cqw;padding:0 1.8cqw;border-radius:999px;border:1.5px solid var(--hairline);background:#fff;color:var(--ink);font-size:1.95cqw;font-weight:500}
+      #cm-root .cbtn.icon{width:5.2cqw;padding:0;justify-content:center}
+      #cm-root .cbtn svg{width:2.6cqw;height:2.6cqw;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+      #cm-root .model{display:flex;align-items:center;gap:.8cqw;font-size:1.95cqw;color:var(--muted);font-weight:500;margin-right:.6cqw}
+      #cm-root .model svg{width:2cqw;height:2cqw;stroke:var(--muted);stroke-width:2;fill:none}
+      #cm-root .lcomposer .send{position:absolute;right:3.4cqw;bottom:2.6cqw;width:5.2cqw;height:5.2cqw;border-radius:50%;background:var(--clay);display:grid;place-items:center}
+      #cm-root .lcomposer .send svg{width:2.7cqw;height:2.7cqw;stroke:var(--on-accent);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+      #cm-root .cursor{position:absolute;left:50%;top:115%;width:7cqw;height:7cqw;z-index:20;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));pointer-events:none}
+    </style>
+
+    <div class="morphbox" id="box">
+      <div class="layer lplus" id="lplus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="layer lmenu" id="lmenu"></div>
+      <div class="layer lconn" id="lconn"></div>
+      <div class="layer lcomposer" id="lcomposer">
+        <div class="inrow">
+          <div class="ph">How can I help you today?</div>
+        </div>
+        <div class="barrow">
+          <div class="left">
+            <div class="cbtn icon plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+            <div class="cbtn"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg>Tools</div>
+          </div>
+          <div class="right">
+            <div class="model">Claude Opus 4.8 <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+        </div>
+        <div class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+      </div>
+    </div>
+    <svg class="cursor" id="cursor" viewBox="0 0 28 28">
+      <path d="M6 4 L6 23 L11 18 L14.5 25 L17.5 23.6 L14 17 L21 17 Z" fill="#1c1c1c" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+    (function(){
+    const root=document.querySelector('[data-composition-id="connector-morph"]');
+    const I={paperclip:`<svg viewBox="0 0 24 24"><path d="M21 9.5l-9.2 9.2a4 4 0 0 1-5.7-5.7l9-9a2.6 2.6 0 0 1 3.7 3.7l-9 9a1.2 1.2 0 0 1-1.7-1.7l8.3-8.3"/></svg>`,
+    tray:`<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M4 10h16"/></svg>`,
+    scroll:`<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>`,
+    grid:`<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="3"/></svg>`,
+    plug:`<svg viewBox="0 0 24 24"><path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 0 1-12 0z M12 18v3"/></svg>`,
+    signpost:`<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h11l3 2.5L16 12H5z"/></svg>`,
+    research:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 12l2 2 4-5"/><path d="M20 20l-3.2-3.2"/></svg>`,
+    globe:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>`,
+    feather:`<svg viewBox="0 0 24 24"><path d="M20 5c-7 0-13 5-13 12l-3 2 2-3c0-1 8-3 11-8M9 15h6"/></svg>`,
+    check:`<svg viewBox="0 0 24 24"><path d="M5 13l4 4 10-11"/></svg>`,
+    chev:`<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`,
+    briefcase:`<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>`,
+    plus:`<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`,
+    search:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`};
+    const ORB=`<span class="app orb"><svg width="286" height="286" viewBox="0 0 286 286" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M143 34.32l108.68 108.68l-108.68 108.68l-108.68 -108.68Z"/></svg></span>`;
+
+    const MENU=[{ic:'paperclip',lbl:'Add files or photos',sc:'⌘U'},{ic:'tray',lbl:'Add to project',chev:1},{div:1},{ic:'scroll',lbl:'Skills',chev:1},{ic:'grid',lbl:'Connectors',chev:1,id:'connectors'},{ic:'plug',lbl:'Plugins',chev:1},{div:1},{ic:'signpost',lbl:'Ask HeyGen'},{ic:'research',lbl:'Research'},{ic:'globe',lbl:'Web search',check:1},{ic:'feather',lbl:'Use style',chev:1}];
+    const CONN=[{orb:1,lbl:'Hyperframes',id:'hyper'},{div:1},{ic:'briefcase',lbl:'Manage connectors'},{ic:'plus',lbl:'Add connector'},{ic:'search',lbl:'Tool access',sub:'Load tools when needed',chev:1}];
+
+    function rowsMenu(){return MENU.map(r=>{if(r.div)return`<div class="divider"></div>`;let tr=r.sc?`<span class="sc">${r.sc}</span>`:r.check?`<span class="tr check">${I.check}</span>`:r.chev?`<span class="tr">${I.chev}</span>`:'';return`<div class="row" data-id="${r.id||''}"><span class="ic">${I[r.ic]}</span><span class="lbl">${r.lbl}</span>${tr}</div>`;}).join('');}
+    function rowsConn(){return CONN.map(r=>{if(r.div)return`<div class="divider"></div>`;if(r.orb)return`<div class="row" data-id="${r.id||''}">${ORB}<span class="lbl">${r.lbl}</span><span class="toggle" data-toggle="${r.id||''}"><span class="knob"></span></span></div>`;let tr=r.chev?`<span class="tr">${I.chev}</span>`:'';let lbl=r.sub?`<span class="lbl">${r.lbl}<span class="sub">${r.sub}</span></span>`:`<span class="lbl">${r.lbl}</span>`;return`<div class="row"><span class="ic">${I[r.ic]}</span>${lbl}${tr}</div>`;}).join('');}
+    root.querySelector('#lmenu').innerHTML=rowsMenu();
+    root.querySelector('#lconn').innerHTML=rowsConn();
+
+    const box=root.querySelector('#box'),cursor=root.querySelector('#cursor');
+
+    const Lp=root.querySelector('#lplus'),Lm=root.querySelector('#lmenu'),Lc=root.querySelector('#lconn'),Lb=root.querySelector('#lcomposer');
+    // split the placeholder into word spans for the rolling-bounce reveal
+    const ph=Lb.querySelector('.ph');
+    ph.innerHTML=ph.textContent.trim().split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+    const phWords=ph.querySelectorAll('.w');
+    const hyTog=Lc.querySelector('[data-toggle="hyper"]'),hyKnob=hyTog.querySelector('.knob');
+    const rowConnectors=Lm.querySelector('[data-id="connectors"]'),rowHyper=Lc.querySelector('[data-id="hyper"]');
+
+    // start as a BARE + glyph — small, no circle chrome (scales in, revealed on hover)
+    gsap.set(box,{xPercent:-50,yPercent:-50,width:'12cqw',height:'12cqw',borderRadius:'6cqw',
+      backgroundColor:'rgba(250,249,245,0)',borderColor:'rgba(220,216,204,0)',
+      boxShadow:'0 4px 12px rgba(38,38,36,0), 0 48px 110px -40px rgba(38,38,36,0)',opacity:0,scale:0.35});
+    gsap.set([Lm,Lc,Lb],{opacity:0});gsap.set(Lp,{opacity:1});
+    // placeholder words start hidden + below (revealed by the rolling-bounce beat)
+    gsap.set(phWords,{opacity:0,y:16});
+
+    const E='power3.out';
+    const tl=gsap.timeline({paused:true,defaults:{ease:E}});
+    // ENTRY: the bare + scales in toward (but not quite) full — leaves room for the hover expansion
+    tl.to(box,{opacity:1,duration:.3},0.05);
+    tl.to(box,{scale:0.8,duration:.95,ease:E},0.05);
+    // cursor enters STRAIGHT UP the y-axis to its final click position (no diagonal/fragmented motion)
+    tl.fromTo(cursor,{left:'47%',top:'115%'},{left:'47%',top:'51%',duration:.92,ease:E},0.3);  // tip rests on the + glyph
+    // REVEAL (hover): the circle dynamically EXPANDS into place — final scale + chrome grow together
+    tl.to(box,{scale:1,duration:.55,ease:'expo.out'},1.02);
+    tl.to(box,{backgroundColor:'#FAF9F5',borderColor:'#DCD8CC',
+      boxShadow:'0 4px 12px rgba(38,38,36,.05), 0 48px 110px -40px rgba(38,38,36,.4)',duration:.5,ease:'power2.out'},1.04);
+    // CLICK — the + pill is the ONE button that gets the dark click response: grayer fill + forward depth, then settles. Cursor taps in sync.
+    tl.to(box,{scale:1.07,backgroundColor:'#E7E2D6',borderColor:'#CFC9BA',
+      boxShadow:'0 12px 30px rgba(38,38,36,.12), 0 66px 150px -38px rgba(38,38,36,.52)',
+      duration:.12,ease:'power2.out',overwrite:'auto'},1.6);
+    tl.to(box,{scale:1,backgroundColor:'#FAF9F5',borderColor:'#DCD8CC',
+      boxShadow:'0 4px 12px rgba(38,38,36,.05), 0 48px 110px -40px rgba(38,38,36,.4)',
+      duration:.18,ease:'power2.inOut',overwrite:'auto'},1.72);
+    tl.to(cursor,{scale:0.84,duration:.1,ease:'power2.in',transformOrigin:'21% 14%'},1.6);
+    tl.to(cursor,{scale:1,duration:.22,ease:'power2.out',transformOrigin:'21% 14%'},1.7);
+    // MORPH 1: + → menu
+    tl.to(box,{width:'42cqw',height:'51.4cqw',borderRadius:'1.6cqw',backgroundColor:'#FFFFFF',borderColor:'#ECEAE3',duration:.58},1.9);
+    tl.to(Lp,{opacity:0,duration:.22},1.9);
+    tl.to(Lm,{opacity:1,duration:.34},2.15);
+    // cursor → Connectors row, highlight (tweened bg → seek-accurate)
+    tl.to(cursor,{left:'45%',top:'41%',duration:.5},2.6);
+    // fade the hover highlight in from the SAME hue at 0 alpha (starting from transparent-black would
+    // interpolate through a dark gray mid-tween — that was the "dark click flash")
+    tl.fromTo(rowConnectors,{backgroundColor:'rgba(243,241,235,0)'},{backgroundColor:'rgba(243,241,235,1)',duration:.14},2.93);
+    // cursor TAPS the Connectors tile (cursor-only tap; no dark react — that's the +'s alone)
+    tl.to(cursor,{scale:0.84,duration:.1,ease:'power2.in',transformOrigin:'21% 14%'},3.1);
+    tl.to(cursor,{scale:1,duration:.22,ease:'power2.out',transformOrigin:'21% 14%'},3.2);
+    // MORPH 2: menu → connector card (opens on the click)
+    tl.to(box,{width:'58cqw',height:'42cqw',duration:.55},3.3);
+    tl.to(Lm,{opacity:0,duration:.26},3.3);
+    tl.to(Lc,{opacity:1,duration:.32},3.52);
+    // cursor straight up to the Hyperframes toggle
+    tl.to(cursor,{left:'71.5%',top:'23%',duration:.6,ease:E},3.7);
+    // row highlights as the cursor arrives
+    tl.fromTo(rowHyper,{backgroundColor:'rgba(243,241,235,0)'},{backgroundColor:'rgba(243,241,235,1)',duration:.16},4.2);
+    // cursor TAPS the toggle (same tap as the +) — no darker button-shader react
+    tl.to(cursor,{scale:0.84,duration:.1,ease:'power2.in',transformOrigin:'21% 14%'},4.3);
+    tl.to(cursor,{scale:1,duration:.22,ease:'power2.out',transformOrigin:'21% 14%'},4.4);
+    // flip the toggle ON
+    tl.to(hyTog,{backgroundColor:'#2D6DF6',duration:.28},4.37);
+    tl.to(hyKnob,{x:'3cqw',duration:.28},4.37);
+    tl.to(rowHyper,{backgroundColor:'rgba(243,241,235,0)',duration:.22},4.85);
+    // MORPH 3: connector card → prompt box; cursor stays visible, drifts just below the landed box
+    tl.to(cursor,{left:'50%',top:'73%',duration:.62,ease:E},4.95);
+    tl.to(box,{width:'84cqw',height:'18cqw',borderRadius:'2.4cqw',backgroundColor:'#FCFBF7',borderColor:'#E7E3D6',
+      boxShadow:'0 2px 6px rgba(38,38,36,.05), 0 34px 80px -30px rgba(38,38,36,.32)',duration:.7},4.95);  // settle to chat-response's composer shadow for a seamless cut
+    tl.to(Lc,{opacity:0,duration:.28},4.95);
+    tl.to(Lb,{opacity:1,duration:.36},5.33);
+    // PLACEHOLDER (~0.75s): each word rolls up with a bounce while a warm clay shimmer sweeps across
+    tl.to(phWords,{opacity:1,y:0,duration:.46,ease:'back.out(1.6)',stagger:0.055},5.5);
+    tl.to(phWords,{keyframes:{color:['#9b988f','#D97757','#9b988f']},duration:.5,stagger:0.055,ease:'sine.inOut'},5.53);
+    // CUT-THE-CURVE: in the last 0.3s the cursor starts moving toward the chat's click point —
+    // it covers the first 1/3 of the path (accelerating); chat-response picks it up at the same
+    // position AND velocity (1:2 split, power2.in→power2.out) so the cut to the next scene is seamless.
+    tl.to(cursor,{left:'40.7%',top:'63.7%',duration:.3,ease:'power2.in'},6.4);
+    // hold the final frame so the timeline duration matches data-duration (HF shows the comp for the timeline's length)
+    tl.to(box,{opacity:1,duration:.4},6.3);
+
+    // register with the HyperFrames runtime
+    window.__timelines=window.__timelines||{};
+    window.__timelines["connector-morph"]=tl;
+
+    // local dev helpers (ignored by the HF runtime): ?t= seek, ?dev=1 autoplay
+    const q=new URLSearchParams(location.search);
+    if(q.has('t')){tl.seek(parseFloat(q.get('t'))||0);}
+    else if(q.get('dev')==='1'){tl.play();}
+    })();
+    </script>
+  </div>
+</template>

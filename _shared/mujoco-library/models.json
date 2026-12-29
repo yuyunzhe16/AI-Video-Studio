@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "models": [
+    {
+      "modelId": "franka_emika_panda",
+      "robot": "Franka Emika Panda",
+      "entryXml": "scene.xml",
+      "license": "Apache-2.0 (MuJoCo Menagerie)",
+      "nbody": 12,
+      "njnt": 9
+    },
+    {
+      "modelId": "unitree_go2",
+      "robot": "Unitree Go2 Quadruped",
+      "entryXml": "scene.xml",
+      "license": "BSD-3-Clause (MuJoCo Menagerie)",
+      "nbody": 14,
+      "njnt": 13
+    },
+    {
+      "modelId": "unitree_g1",
+      "robot": "Unitree G1 Humanoid",
+      "entryXml": "scene.xml",
+      "license": "BSD-3-Clause (MuJoCo Menagerie)",
+      "nbody": 31,
+      "njnt": 30
+    },
+    {
+      "modelId": "shadow_hand",
+      "robot": "Shadow Dexterous Hand (Tendon)",
+      "entryXml": "scene_right.xml",
+      "license": "Apache-2.0 (MuJoCo Menagerie)",
+      "nbody": 27,
+      "njnt": 25
+    },
+    {
+      "modelId": "inspire_rh56",
+      "robot": "Inspire RH56 (Linkage Underactuated)",
+      "entryXml": "scene_right.xml",
+      "license": "MIT (Inspire RH56 MJCF)",
+      "nbody": 39,
+      "njnt": 12
+    }
+  ]
+}

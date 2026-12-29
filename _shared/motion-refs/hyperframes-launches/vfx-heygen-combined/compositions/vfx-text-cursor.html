@@ -1,0 +1,765 @@
+<!-- AI Video Studio edition: neutral illustrative marks or placeholder contact. -->
+<template id="vfx-text-cursor-template">
+  <div id="vfx-text-cursor" data-composition-id="vfx-text-cursor" data-start="0" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <video
+      id="next-bg"
+      src="assets/bg-2.mp4"
+      data-start="3.1"
+      data-duration="3.38"
+      data-track-index="0"
+      muted
+      playsinline
+    ></video>
+    <canvas id="vfx-canvas" width="1920" height="1080" aria-hidden="true"></canvas>
+    <div class="stage-logo-wrap" aria-hidden="true">
+    <svg class="stage-logo" width="263" height="79" viewBox="0 0 263 79" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M131.5 9.48l30.02 30.02l-30.02 30.02l-30.02 -30.02Z"/></svg>
+    </div>
+
+    <div id="next-card" aria-hidden="true" data-layout-allow-overflow>
+      <h1 id="phrase-a" class="card-text">
+        <span><span class="headline-word html-word"><span class="html-type"></span><span class="html-caret">|</span></span><span class="headline-word html-tail supporting-word"><span class="html-hyphen">-</span>in</span></span>
+        <span><span class="headline-word supporting-word canvas-word">canvas</span></span>
+      </h1>
+      <h2 id="phrase-b" class="card-text availability">
+        <span class="availability-now">Now</span>
+        <span class="availability-native">natively</span>
+        <span class="availability-supported">supported<span class="availability-period">.</span></span>
+      </h2>
+    </div>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Serif+Display:ital@1&display=block");
+
+      [data-composition-id="vfx-text-cursor"] {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: transparent;
+        font-family: Inter, "Arial Black", Arial, sans-serif;
+      }
+
+      [data-composition-id="vfx-text-cursor"] #next-bg {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        display: block;
+        opacity: 0;
+        z-index: 0;
+        filter: saturate(1.1) contrast(1.03);
+      }
+
+      [data-composition-id="vfx-text-cursor"] #vfx-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 1;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .stage-logo-wrap {
+        position: absolute;
+        left: 420px;
+        top: 369.8px;
+        z-index: 2;
+        width: 1080px;
+        height: 324.4px;
+        opacity: 0;
+        filter: drop-shadow(0 0 22px rgba(73, 242, 255, 0.12));
+      }
+
+      [data-composition-id="vfx-text-cursor"] .stage-logo {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      [data-composition-id="vfx-text-cursor"] #next-card {
+        position: absolute;
+        left: 120px;
+        top: 67.5px;
+        width: 1680px;
+        height: 945px;
+        padding: 96px 126px;
+        box-sizing: border-box;
+        border-radius: 56px;
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.11) 0%,
+          rgba(255, 255, 255, 0.045) 42%,
+          rgba(255, 255, 255, 0.018) 70%,
+          rgba(255, 255, 255, 0.075) 100%
+        );
+        backdrop-filter: blur(14px) saturate(1.12);
+        -webkit-backdrop-filter: blur(14px) saturate(1.12);
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transform-origin: 50% 50%;
+        z-index: 3;
+        opacity: 0;
+        overflow: hidden;
+      }
+
+      [data-composition-id="vfx-text-cursor"] #next-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 18% 78%, rgba(73, 242, 255, 0.14), transparent 38%),
+          radial-gradient(circle at 82% 22%, rgba(255, 79, 216, 0.11), transparent 34%);
+        pointer-events: none;
+      }
+
+      [data-composition-id="vfx-text-cursor"] #next-card::after {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        border-radius: 55px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+        pointer-events: none;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .card-text {
+        position: absolute;
+        z-index: 1;
+        left: 126px;
+        right: 126px;
+        top: 96px;
+        bottom: 96px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 292px;
+        line-height: 0.88;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-align: center;
+        text-shadow:
+          -5px 0 18px rgba(73, 242, 255, 0.38),
+          5px 0 18px rgba(255, 79, 216, 0.28),
+          0 24px 80px rgba(0, 0, 0, 0.58);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .card-text > span {
+        display: block;
+        white-space: nowrap;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .headline-word {
+        display: inline-block;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .html-word {
+        position: relative;
+        width: calc(1.78em + 82px);
+        margin-right: 0;
+        text-align: left;
+        color: #f6ff7a;
+        font-family: "Big Shoulders Display", Impact, "Arial Black", sans-serif;
+        font-weight: 900;
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+        text-shadow:
+          -6px 0 16px rgba(73, 242, 255, 0.48),
+          6px 0 16px rgba(255, 79, 216, 0.34),
+          0 0 24px rgba(246, 255, 122, 0.34),
+          0 24px 72px rgba(0, 0, 0, 0.56);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .html-type,
+      [data-composition-id="vfx-text-cursor"] .html-caret {
+        display: inline-block;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .html-caret {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: auto;
+        margin-left: 0;
+        opacity: 0;
+        color: #f6ff7a;
+        text-shadow:
+          0 0 12px rgba(246, 255, 122, 0.7),
+          -4px 0 14px rgba(73, 242, 255, 0.36),
+          4px 0 14px rgba(255, 79, 216, 0.26);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .canvas-word {
+        color: #ffffff;
+        text-shadow:
+          -4px 0 18px rgba(246, 255, 122, 0.26),
+          5px 0 18px rgba(255, 79, 216, 0.25),
+          0 22px 72px rgba(0, 0, 0, 0.58);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .html-tail {
+        margin-left: 0;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .html-hyphen {
+        margin: 0 0.035em 0 0;
+        color: #ffffff;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .availability {
+        display: block;
+        text-align: left;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .availability > span {
+        position: absolute;
+        display: block;
+        white-space: nowrap;
+      }
+
+      [data-composition-id="vfx-text-cursor"] .availability-now {
+        left: 0;
+        top: 76px;
+        color: #ffffff;
+        font-size: 161px;
+        line-height: 0.88;
+        font-weight: 800;
+        text-shadow:
+          -3px 0 10px rgba(73, 242, 255, 0.22),
+          3px 0 10px rgba(255, 79, 216, 0.16),
+          0 14px 42px rgba(0, 0, 0, 0.48);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .availability-native {
+        left: 92px;
+        top: 212px;
+        color: #f6ff7a;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 304px;
+        font-style: italic;
+        font-weight: 400;
+        line-height: 0.78;
+        text-shadow:
+          -3px 0 10px rgba(73, 242, 255, 0.25),
+          3px 0 10px rgba(255, 79, 216, 0.18),
+          0 0 12px rgba(246, 255, 122, 0.22),
+          0 16px 48px rgba(0, 0, 0, 0.46);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .availability-supported {
+        right: 0;
+        top: 526px;
+        width: 940px;
+        display: flex;
+        align-items: baseline;
+        justify-content: flex-end;
+        color: #ffffff;
+        font-size: 161px;
+        line-height: 0.88;
+        font-weight: 800;
+        text-shadow:
+          -3px 0 10px rgba(73, 242, 255, 0.22),
+          3px 0 10px rgba(255, 79, 216, 0.16),
+          0 14px 42px rgba(0, 0, 0, 0.48);
+      }
+
+      [data-composition-id="vfx-text-cursor"] .availability-period {
+        display: inline;
+        margin-left: 5px;
+      }
+
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      (function () {
+        const WIDTH = 1920;
+        const HEIGHT = 1080;
+        const LOGO_VIEWBOX = { width: 263, height: 79 };
+        const LOGO_WIDTH = 1080;
+        const LOGO_SCALE = LOGO_WIDTH / LOGO_VIEWBOX.width;
+        const LOGO_HEIGHT = LOGO_VIEWBOX.height * LOGO_SCALE;
+        const LOGO_X = (WIDTH - LOGO_WIDTH) * 0.5;
+        const LOGO_Y = (HEIGHT - LOGO_HEIGHT) * 0.5 - 8;
+        const root = document.querySelector('[data-composition-id="vfx-text-cursor"]');
+        const canvas = root.querySelector("#vfx-canvas");
+        const nextBg = root.querySelector("#next-bg");
+        const nextCard = root.querySelector("#next-card");
+        const phraseA = root.querySelector("#phrase-a");
+        const phraseB = root.querySelector("#phrase-b");
+        const htmlWord = root.querySelector(".html-word");
+        const htmlType = root.querySelector(".html-type");
+        const htmlCaret = root.querySelector(".html-caret");
+        const supportingWords = Array.from(root.querySelectorAll(".supporting-word"));
+        const stageLogo = root.querySelector(".stage-logo-wrap");
+        const gl = canvas.getContext("webgl", { premultipliedAlpha: false, preserveDrawingBuffer: true });
+        const state = { progress: 0, logoY: 760, effectMix: 0, logoScale: 1 };
+        const mouse = { x: 0, y: HEIGHT * 0.5 };
+        const entryEase = (t) => -0.806 * t * t + 1.806 * t;
+        const htmlText = "HTML";
+
+        function getTitleOffset() {
+          const cardRect = nextCard.getBoundingClientRect();
+          htmlType.textContent = htmlText;
+          const htmlRect = htmlType.getBoundingClientRect();
+          htmlType.textContent = "";
+          return {
+            x: cardRect.left + cardRect.width * 0.5 - (htmlRect.left + htmlRect.width * 0.5),
+            y: cardRect.top + cardRect.height * 0.5 - (htmlRect.top + htmlRect.height * 0.5)
+          };
+        }
+
+        function addTextCardSequence(tl, htmlStart) {
+          const typeStep = 0.085;
+          const titleHold = 0.25;
+          const typeEnd = htmlStart + (htmlText.length - 1) * typeStep;
+          const slideStart = typeEnd + titleHold;
+          const slideEnd = slideStart + 0.05;
+          const titleOffset = getTitleOffset();
+
+          tl.call(() => {
+            htmlType.textContent = "";
+            htmlCaret.style.left = "0px";
+          }, [], 0);
+          tl.set(htmlWord, { x: titleOffset.x, y: titleOffset.y, scale: 1.8, transformOrigin: "50% 50%" }, 0);
+          tl.set(htmlCaret, { opacity: 0 }, 0);
+          tl.set(htmlCaret, { opacity: 1 }, htmlStart - 0.05);
+
+          for (let i = 1; i <= htmlText.length; i += 1) {
+            tl.call(() => {
+              htmlType.textContent = htmlText.slice(0, i);
+              htmlCaret.style.left = htmlType.offsetWidth + "px";
+              if (i === htmlText.length) {
+                htmlCaret.style.opacity = "0";
+              }
+            }, [], htmlStart + (i - 1) * typeStep);
+          }
+
+          tl.to(htmlWord, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.05,
+            ease: "power2.out"
+          }, slideStart);
+          tl.to(supportingWords, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.42,
+            stagger: 0.08,
+            ease: "expo.out"
+          }, slideEnd);
+
+          return slideEnd + 0.42 + (supportingWords.length - 1) * 0.08;
+        }
+
+        function fallbackTimeline() {
+          const bridgeStart = 5.85;
+          const tl = gsap.timeline({ paused: true });
+          tl.set(nextBg, { opacity: 0 }, 0);
+          tl.set(nextCard, { opacity: 0, scale: 1.45, filter: "blur(14px)" }, 0);
+          tl.set(phraseA, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }, 0);
+          tl.set(supportingWords, { opacity: 0, y: 54, scale: 0.96, filter: "blur(10px)" }, 0);
+          tl.set(phraseB, { opacity: 0, x: 1480, y: 0, scale: 1, filter: "blur(8px)" }, 0);
+          tl.to(state, { logoY: 0, duration: 1, ease: "power4.out" }, 0);
+          tl.set(nextBg, { opacity: 1 }, 3.1);
+          tl.set(nextCard, { opacity: 1, scale: 1.45, filter: "blur(14px)" }, 3.1);
+          tl.to(nextCard, { scale: 0.88, filter: "blur(0px)", duration: 0.9, ease: entryEase }, 3.1);
+          tl.to(nextCard, { scale: 0.84, filter: "blur(1.5px)", duration: 0.4, ease: "none" }, 4.0);
+          const phraseAReady = addTextCardSequence(tl, 3.15);
+          const phraseAExit = phraseAReady + 0.5;
+          const phraseBStart = phraseAExit + 0.36;
+          tl.to(phraseA, { x: -1480, filter: "blur(8px)", duration: 0.36, ease: "power2.in" }, phraseAExit);
+          tl.set(phraseA, { opacity: 0 }, phraseBStart);
+          tl.set(phraseB, { opacity: 1, x: 1480, y: 0, scale: 1, filter: "blur(8px)" }, phraseBStart);
+          tl.to(phraseB, { x: 0, filter: "blur(0px)", duration: 0.48, ease: "expo.out" }, phraseBStart);
+          tl.to(nextCard, {
+            y: -1180,
+            filter: "blur(24px)",
+            duration: 0.5,
+            ease: "power2.in",
+            overwrite: "auto"
+          }, bridgeStart);
+          tl.to(nextBg, {
+            opacity: 0,
+            duration: 0.36,
+            ease: "power1.in"
+          }, bridgeStart + 0.14);
+          tl.to(nextCard, {
+            opacity: 0,
+            duration: 0.2,
+            ease: "power1.in"
+          }, bridgeStart + 0.3);
+          window.__timelines["vfx-text-cursor"] = tl;
+        }
+
+        if (!gl) {
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, WIDTH, HEIGHT);
+          fallbackTimeline();
+          return;
+        }
+
+        const vertexSource = `
+          attribute vec2 position;
+          varying vec2 vUv;
+          void main() {
+            vUv = position * 0.5 + 0.5;
+            gl_Position = vec4(position, 0.0, 1.0);
+          }
+        `;
+
+        const fragmentSource = `
+          precision highp float;
+          varying vec2 vUv;
+          uniform vec2 resolution;
+          uniform vec2 mouse;
+          uniform float logoY;
+          uniform float logoScale;
+          uniform float effectMix;
+          uniform sampler2D src;
+          uniform sampler2D colorSrc;
+
+          #define PI 3.141593
+          #define SAMPLES 112.0
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(489.0, 589.0))) * 492.0) * 2.0 - 1.0;
+          }
+
+          float hash(vec3 p) {
+            return fract(sin(dot(p, vec3(489.0, 589.0, 58.0))) * 492.0) * 2.0 - 1.0;
+          }
+
+          vec2 hash2(vec3 p) {
+            return vec2(hash(p), hash(p + 1.0));
+          }
+
+          vec4 readMask(vec2 uv) {
+            if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+              return vec4(0.0);
+            }
+            return texture2D(src, uv);
+          }
+
+          vec4 readColor(vec2 uv) {
+            if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+              return vec4(0.0);
+            }
+            return texture2D(colorSrc, uv);
+          }
+
+          vec3 spectrum(float x) {
+            return cos((x - vec3(0.0, 0.5, 1.0)) * vec3(0.6, 1.0, 0.5) * PI);
+          }
+
+          void main() {
+            vec2 uv = vUv;
+            vec2 logoCenter = vec2(0.5, 0.5);
+            vec2 logoUv = (uv - logoCenter) / logoScale + logoCenter + vec2(0.0, logoY / resolution.y);
+            float mask = readMask(logoUv).r;
+            vec4 logo = readColor(logoUv);
+            vec2 p = uv * 2.0 - 1.0;
+            p.x *= resolution.x / resolution.y;
+
+            vec2 mp = mouse / resolution;
+            mp.y = 1.0 - mp.y;
+            mp = mp * 2.0 - 1.0;
+            mp.x *= resolution.x / resolution.y;
+
+            vec2 rp = p;
+            vec2 d = (mp - p) / SAMPLES;
+            float acc = 0.0;
+
+            for (float i = 0.0; i < SAMPLES; i++) {
+              rp += d;
+              rp += hash2(vec3(rp, i)) * 0.5 / SAMPLES;
+
+              vec2 uv2 = rp;
+              uv2.x /= resolution.x / resolution.y;
+              uv2 = uv2 * 0.5 + 0.5;
+              vec2 rayLogoUv = (uv2 - logoCenter) / logoScale + logoCenter + vec2(0.0, logoY / resolution.y);
+              acc += readMask(rayLogoUv).r / SAMPLES;
+            }
+
+            vec4 c = vec4(0.0, 0.0, 0.0, 1.0);
+            c -= acc * 0.24;
+            c += vec4(spectrum(cos(acc * 4.9)), 1.0) * acc * 3.65;
+            c.rgb = max(c.rgb - 0.035, 0.0);
+            c.rgb *= 1.16;
+            float cursorX = mouse.x / resolution.x;
+            float sweep = exp(-pow((uv.x - cursorX) * 6.2, 2.0));
+            float textProximity = smoothstep(0.006, 0.34, acc);
+            float longRay = smoothstep(0.004, 0.18, acc);
+            vec3 sweepColor = vec3(0.14, 0.65, 0.85) + spectrum(cursorX * 1.8) * 0.28;
+            c.rgb += sweepColor * sweep * (0.34 + textProximity * 2.35);
+            c.rgb += spectrum(cursorX + acc * 2.0) * longRay * 0.58;
+            c.rgb += logo.rgb * acc * 1.18;
+            c.rgb += logo.rgb * sweep * mask * 0.92;
+            c.rgb *= effectMix;
+            c.rgb = mix(c.rgb, logo.rgb, smoothstep(0.02, 0.75, logo.a));
+            c.rgb += vec3(1.0) * smoothstep(0.04, 0.38, mask) * 0.12 * effectMix;
+            float grain = hash(vec3(uv.xyy + mouse.x * 0.0007));
+            float logoDust = smoothstep(0.02, 0.38, acc) + smoothstep(0.03, 0.22, mask);
+            c.rgb += grain * 0.07 * (0.42 + logoDust) * effectMix;
+            c.rgb += spectrum(grain + cursorX) * abs(grain) * 0.045 * smoothstep(0.02, 0.5, acc) * effectMix;
+            c.a = 1.0;
+            gl_FragColor = c;
+          }
+        `;
+
+        function compile(type, source) {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            throw new Error(gl.getShaderInfoLog(shader));
+          }
+          return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(program));
+        }
+
+        const mask = document.createElement("canvas");
+        mask.width = WIDTH;
+        mask.height = HEIGHT;
+        const maskCtx = mask.getContext("2d");
+        const colorMask = document.createElement("canvas");
+        colorMask.width = WIDTH;
+        colorMask.height = HEIGHT;
+        const colorCtx = colorMask.getContext("2d");
+
+        function parseOffset(value) {
+          if (!value) return 0;
+          return value.indexOf("%") > -1 ? parseFloat(value) / 100 : parseFloat(value);
+        }
+
+        function makeFill(ctx, fill) {
+          if (!fill || fill === "none") return null;
+          var match = fill.match(/^url\(#(.+)\)$/);
+          if (!match) return fill;
+
+          var gradient = root.querySelector("#" + match[1]);
+          if (!gradient) return "#ffffff";
+
+          var x1 = parseFloat(gradient.getAttribute("x1") || "0");
+          var y1 = parseFloat(gradient.getAttribute("y1") || "0");
+          var x2 = parseFloat(gradient.getAttribute("x2") || "0");
+          var y2 = parseFloat(gradient.getAttribute("y2") || "0");
+          var canvasGradient = ctx.createLinearGradient(x1, y1, x2, y2);
+          gradient.querySelectorAll("stop").forEach(function (stop) {
+            var offset = parseOffset(stop.getAttribute("offset") || "0");
+            var color = stop.getAttribute("stop-color") || "#ffffff";
+            canvasGradient.addColorStop(Math.max(0, Math.min(1, offset)), color);
+          });
+          return canvasGradient;
+        }
+
+        function drawLogoMasks() {
+          maskCtx.clearRect(0, 0, WIDTH, HEIGHT);
+          colorCtx.clearRect(0, 0, WIDTH, HEIGHT);
+          maskCtx.save();
+          colorCtx.save();
+          maskCtx.translate(LOGO_X, LOGO_Y);
+          colorCtx.translate(LOGO_X, LOGO_Y);
+          maskCtx.scale(LOGO_SCALE, LOGO_SCALE);
+          colorCtx.scale(LOGO_SCALE, LOGO_SCALE);
+          maskCtx.fillStyle = "#fff";
+
+          root.querySelectorAll(".stage-logo path[d]").forEach(function (path) {
+            var shape = new Path2D(path.getAttribute("d"));
+            var fill = makeFill(colorCtx, path.getAttribute("fill"));
+            maskCtx.fill(shape);
+            if (fill) {
+              colorCtx.fillStyle = fill;
+              colorCtx.fill(shape);
+            }
+          });
+
+          maskCtx.restore();
+          colorCtx.restore();
+        }
+        drawLogoMasks();
+
+        function createTexture(source) {
+          var texture = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          return texture;
+        }
+
+        const texture = createTexture(mask);
+        const colorTexture = createTexture(colorMask);
+
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+          -1, -1,
+           1, -1,
+          -1,  1,
+          -1,  1,
+           1, -1,
+           1,  1
+        ]), gl.STATIC_DRAW);
+
+        const positionLoc = gl.getAttribLocation(program, "position");
+        const resolutionLoc = gl.getUniformLocation(program, "resolution");
+        const mouseLoc = gl.getUniformLocation(program, "mouse");
+        const logoYLoc = gl.getUniformLocation(program, "logoY");
+        const logoScaleLoc = gl.getUniformLocation(program, "logoScale");
+        const effectMixLoc = gl.getUniformLocation(program, "effectMix");
+        const srcLoc = gl.getUniformLocation(program, "src");
+        const colorSrcLoc = gl.getUniformLocation(program, "colorSrc");
+
+        function render() {
+          mouse.x = state.progress * WIDTH;
+          mouse.y = HEIGHT * 0.5;
+
+          gl.viewport(0, 0, WIDTH, HEIGHT);
+          gl.clearColor(0, 0, 0, 1);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.useProgram(program);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.enableVertexAttribArray(positionLoc);
+          gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.uniform1i(srcLoc, 0);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, colorTexture);
+          gl.uniform1i(colorSrcLoc, 1);
+          gl.uniform2f(resolutionLoc, WIDTH, HEIGHT);
+          gl.uniform2f(mouseLoc, mouse.x, mouse.y);
+          gl.uniform1f(logoYLoc, state.logoY);
+          gl.uniform1f(logoScaleLoc, state.logoScale);
+          gl.uniform1f(effectMixLoc, state.effectMix);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        render();
+        const tl = gsap.timeline({
+          paused: true,
+          onUpdate: render
+        });
+
+        tl.set(canvas, { opacity: 1, filter: "blur(0px)" }, 0);
+        tl.set(nextBg, { opacity: 0 }, 0);
+        tl.set(nextCard, { opacity: 0, scale: 1.45, filter: "blur(14px)" }, 0);
+        tl.set(phraseA, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }, 0);
+        tl.set(supportingWords, { opacity: 0, y: 54, scale: 0.96, filter: "blur(10px)" }, 0);
+        tl.set(phraseB, { opacity: 0, x: 1480, y: 0, scale: 1, filter: "blur(8px)" }, 0);
+        tl.set(state, { logoY: 760, effectMix: 0, progress: 0, logoScale: 1 }, 0);
+        tl.to(state, {
+          logoY: 0,
+          duration: 1,
+          ease: "power4.out",
+          onUpdate: render
+        }, 0);
+
+        tl.to(state, {
+          effectMix: 1,
+          duration: 0.34,
+          ease: "power3.out",
+          onUpdate: render
+        }, 0.72);
+
+        tl.to(state, {
+          progress: 1,
+          duration: 2.28,
+          ease: "none",
+          onUpdate: render
+        }, 0.72);
+
+        tl.to(state, {
+          logoScale: 0.4,
+          duration: 0.2,
+          ease: "expo.in",
+          onUpdate: render
+        }, 2.9);
+
+        tl.to(canvas, {
+          opacity: 0,
+          filter: "blur(16px)",
+          duration: 0.2,
+          ease: "expo.in"
+        }, 2.9);
+
+        tl.set(nextBg, { opacity: 1 }, 3.1);
+        tl.set(nextCard, { opacity: 1, scale: 1.45, filter: "blur(14px)" }, 3.1);
+        tl.to(nextCard, {
+          scale: 0.88,
+          filter: "blur(0px)",
+          duration: 0.9,
+          ease: entryEase
+        }, 3.1);
+        tl.to(nextCard, {
+          scale: 0.84,
+          filter: "blur(1.5px)",
+          duration: 0.4,
+          ease: "none"
+        }, 4.0);
+        const phraseAReady = addTextCardSequence(tl, 3.15);
+        const phraseAExit = phraseAReady + 0.5;
+        const phraseBStart = phraseAExit + 0.36;
+        tl.to(phraseA, {
+          x: -1480,
+          filter: "blur(8px)",
+          duration: 0.36,
+          ease: "power2.in"
+        }, phraseAExit);
+        tl.set(phraseA, { opacity: 0 }, phraseBStart);
+        tl.set(phraseB, {
+          opacity: 1,
+          x: 1480,
+          y: 0,
+          scale: 1,
+          filter: "blur(8px)"
+        }, phraseBStart);
+        tl.to(phraseB, {
+          x: 0,
+          filter: "blur(0px)",
+          duration: 0.48,
+          ease: "expo.out"
+        }, phraseBStart);
+        tl.to(nextCard, {
+          y: -1180,
+          filter: "blur(24px)",
+          duration: 0.5,
+          ease: "power2.in",
+          overwrite: "auto"
+        }, 5.85);
+        tl.to(nextBg, {
+          opacity: 0,
+          duration: 0.36,
+          ease: "power1.in"
+        }, 5.99);
+        tl.to(nextCard, {
+          opacity: 0,
+          duration: 0.2,
+          ease: "power1.in"
+        }, 6.15);
+
+        window.__timelines["vfx-text-cursor"] = tl;
+      })();
+    </script>
+  </div>
+</template>

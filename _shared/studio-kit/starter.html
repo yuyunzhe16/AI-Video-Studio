@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1">
+  <title>空白场景</title>
+  <link rel="stylesheet" href="/studio-kit/studio.css">
+</head>
+<body>
+  <!-- 按账号替换 editorial，需要网格时加 with-grid。 -->
+  <main class="studio-stage editorial"></main>
+  <script type="module">
+    // 按需从 /studio-kit/motion.js 导入动效或取帧函数。
+    window.renderFrame = async function(f) {
+      // 由 f 计算并写回完整画面，支持跳帧和倒序。
+    };
+  </script>
+</body>
+</html>

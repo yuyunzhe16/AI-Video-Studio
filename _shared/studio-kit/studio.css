@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("/fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("/fonts/NotoSerifSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: block;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/Inter-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: block;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/InstrumentSerif-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+
+/* <main class="studio-stage editorial"> or <main class="studio-stage cover3x4 desk"> */
+body:has(> .studio-stage) { margin: 0; }
+.studio-stage, .studio-stage *, .studio-stage *::before, .studio-stage *::after { box-sizing: border-box; }
+.studio-stage :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, pre, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.studio-stage :where(img, video, canvas, svg) { display: block; }
+
+.studio-stage, .studio-stage.editorial {
+  --bg: #F4F2EC;
+  --surface: #FFFFFF;
+  --ink: #14171F;
+  --muted: #5A6270;
+  --grid: rgba(20,24,34,0.045);
+  --accent: #FF5A3C;
+  --secondary: #2563EB;
+}
+.studio-stage {
+  --border: color-mix(in srgb, var(--ink) 10%, transparent);
+  --sans: Inter, "Noto Sans SC", sans-serif;
+  --serif: "Noto Serif SC", serif;
+  --mono: "JetBrains Mono", "Noto Sans SC", monospace;
+  --display: "Instrument Serif", var(--serif);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 1920px;
+  height: 1080px;
+  color: var(--ink);
+  font: 400 32px/1.25 var(--sans);
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  background-color: var(--bg);
+}
+.studio-stage.cover3x4 { width: 1080px; height: 1440px; }
+.studio-stage.lab {
+  --bg: #0B0F17;
+  --surface: #131A26;
+  --ink: #F2F6FC;
+  --muted: #94A3B8;
+  --grid: rgba(148,163,184,0.07);
+  --accent: #FF5A3C;
+  --cyan: #22D3EE;
+  --secondary: var(--cyan);
+}
+.studio-stage.board {
+  --bg: #F7F5EF;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #475569;
+  --accent: #EA580C;
+  --secondary: #0284C7;
+  --positive: #16A34A;
+  --negative: #DC2626;
+}
+.studio-stage.blueprint {
+  --bg: #0D1522;
+  --surface: #162235;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --grid: rgba(148,163,184,0.07);
+  --accent: #F97316;
+  --secondary: #38BDF8;
+  --positive: #22C55E;
+  --negative: #EF4444;
+}
+.studio-stage.desk {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --ink: #1F2937;
+  --muted: #6B7280;
+  --border: #E5E0D8;
+  --accent: #F97352;
+  --secondary: #0D9488;
+  --positive: #10B981;
+  --warning: #F59E0B;
+}
+
+.studio-stage.with-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.studio-stage .studio-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.studio-stage .serif { font-family: var(--serif); }
+.studio-stage .display { font-family: var(--display); }
+.studio-stage .mono { font-family: var(--mono); }
+.studio-stage :is(.mono, .tabular-nums) { font-variant-numeric: tabular-nums; }

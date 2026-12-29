@@ -1,0 +1,18 @@
+# From the _shared directory, using Python 3.12
+# python -m venv .venv
+# Windows PowerShell  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# macOS / Linux       ./.venv/bin/python -m pip install -r requirements.txt
+# Keep both local packages editable so the renderer can see sibling assets.
+# External tools: FFmpeg + ffprobe, Node.js 22+, Chrome, Edge or Chromium.
+
+# Core Compiler & MuJoCo Studio Kit
+numpy==2.5.5
+pillow==13.0.0
+-e ./zk-native-compiler
+-e ./mujoco-library
+
+# MuJoCo 3D Physics
+mujoco==4.0.1
+
+# Footage Fetching
+yt-dlp==2026.11.23
